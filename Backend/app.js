@@ -3,6 +3,7 @@ const session = require('express-session');
 const PgStore = require('connect-pg-simple')(session);
 const bcrypt = require('bcryptjs');
 const path = require('path');
+const { createWorkoutRoutes } = require('./workoutRoutes');
 function createApp({pool, secret, secure = false}) {
   const app = express();
   if (!secret || secret.length < 32) throw new Error('SESSION_SECRET must be at least 32 characters');
@@ -39,6 +40,7 @@ function createApp({pool, secret, secure = false}) {
     await new Promise((resolve,reject)=>req.session.destroy(e=>e?reject(e):resolve()));
     res.clearCookie('corenest.sid',{httpOnly:true,sameSite:'lax',secure});res.json({message:'Logged out'});
   }));
+  app.use('/api/workouts', createWorkoutRoutes(pool));
   app.use(express.static(path.join(__dirname,'../Frontend')));
   app.use((err,req,res,next)=>{console.error(err.message);res.status(err.status===400?400:500).json({message:'Request failed'});});
   return app;

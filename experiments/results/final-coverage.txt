@@ -1,0 +1,21 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand --coverage
+
+PASS tests/workout.integration.test.js
+PASS tests/auth.test.js
+PASS tests/workout.unit.test.js
+-------------------|---------|----------|---------|---------|---------------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s         
+-------------------|---------|----------|---------|---------|---------------------------
+All files          |   93.27 |    84.88 |      96 |   98.92 |                           
+ app.js            |   89.55 |       76 |   93.75 |     100 | 9-12,16,20-25,28-30,36-45 
+ workoutRoutes.js  |   96.42 |    83.33 |     100 |   96.29 | 36                        
+ workoutService.js |     100 |      100 |     100 |     100 |                           
+-------------------|---------|----------|---------|---------|---------------------------
+
+Test Suites: 3 passed, 3 total
+Tests:       97 passed, 97 total
+Snapshots:   0 total
+Time:        5.557 s, estimated 6 s
+Ran all test suites.

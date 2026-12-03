@@ -11,3 +11,48 @@ CREATE TABLE IF NOT EXISTS "session" (
  expire TIMESTAMP(6) NOT NULL
 );
 CREATE INDEX IF NOT EXISTS session_expire_idx ON "session" (expire);
+
+
+-- Workout Generator table
+CREATE TABLE IF NOT EXISTS workout_recommendations (
+    id SERIAL PRIMARY KEY,
+
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    height_cm NUMERIC NOT NULL
+        CHECK (height_cm BETWEEN 100 AND 250),
+
+    weight_kg NUMERIC NOT NULL
+        CHECK (weight_kg BETWEEN 25 AND 350),
+
+    experience VARCHAR(20) NOT NULL
+        CHECK (experience IN (
+            'beginner', 'intermediate', 'pro'
+        )),
+
+    recent_break BOOLEAN NOT NULL,
+
+    workout_location VARCHAR(10) NOT NULL
+        CHECK (workout_location IN ('home', 'gym')),
+
+    gender VARCHAR(10) NOT NULL
+        CHECK (gender IN ('male', 'female', 'other')),
+
+    bmi NUMERIC(6,2) NOT NULL
+        CHECK (bmi > 0),
+
+    bmi_category VARCHAR(30) NOT NULL,
+
+    recommended_goal TEXT NOT NULL,
+
+    workout_plan JSONB NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Improve user-specific recommendation retrieval
+CREATE INDEX IF NOT EXISTS workout_user_idx
+ON workout_recommendations (
+    user_id, created_at DESC, id DESC
+);

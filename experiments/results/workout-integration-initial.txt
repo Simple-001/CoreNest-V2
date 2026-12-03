@@ -1,0 +1,57 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand tests/workout.integration.test.js
+
+PASS tests/workout.integration.test.js
+  Workout API Authentication
+    √ WI-01: Anonymous user cannot generate workout (12 ms)
+    √ WI-02: Anonymous user cannot access latest recommendation (5 ms)
+    √ WI-03: Anonymous user cannot access workout history (6 ms)
+  Workout Generation and Persistence
+    √ WI-04: Valid submission generates workout (11 ms)
+    √ WI-05: Recommendation is saved in PostgreSQL (11 ms)
+    √ WI-06: Valid submission creates exactly one record (10 ms)
+    √ WI-07: Decimal measurements are saved correctly (12 ms)
+  Workout API Input Validation
+    √ WI-08: Rejects invalid input without saving (7 ms)
+    √ WI-09: Rejects invalid input without saving (5 ms)
+    √ WI-10: Rejects invalid input without saving (5 ms)
+    √ WI-11: Rejects invalid input without saving (5 ms)
+    √ WI-12: Rejects invalid input without saving (5 ms)
+    √ WI-13: Rejects invalid input without saving (5 ms)
+    √ WI-14: Rejects invalid input without saving (6 ms)
+    √ WI-15: Rejects invalid input without saving (6 ms)
+    √ WI-16: Rejects invalid input without saving (6 ms)
+    √ WI-17: Rejects invalid input without saving (5 ms)
+    √ WI-18: Rejects invalid input without saving (6 ms)
+    √ WI-19: Rejects invalid input without saving (5 ms)
+    √ WI-20: Rejects missing field height (6 ms)
+    √ WI-20: Rejects missing field weight (5 ms)
+    √ WI-20: Rejects missing field experience (5 ms)
+    √ WI-20: Rejects missing field break (5 ms)
+    √ WI-20: Rejects missing field location (5 ms)
+    √ WI-20: Rejects missing field gender (5 ms)
+    √ WI-21: Rejects empty submission (5 ms)
+    √ WI-22: Invalid submission does not alter existing recommendation (12 ms)
+  Workout Recommendation Retrieval
+    √ WI-23: New user has no latest recommendation (5 ms)
+    √ WI-24: New user has empty workout history (5 ms)
+    √ WI-25: Latest endpoint returns most recent recommendation (12 ms)
+    √ WI-26: History returns recommendations newest first (14 ms)
+  Workout User Data Isolation
+    √ WI-27: User B cannot retrieve User A latest recommendation (12 ms)
+    √ WI-28: User B cannot see User A workout history (9 ms)
+    √ WI-29: Both users receive only their own records (17 ms)
+    √ WI-30: Forged user ID cannot change record ownership (6 ms)
+  Workout Session Security
+    √ WI-31: User cannot generate workout after logout (313 ms)
+    √ WI-32: User cannot retrieve history after logout (302 ms)
+  PostgreSQL Database Constraints
+    √ WI-33: Database rejects negative height directly (52 ms)
+    √ WI-34: Database rejects negative weight directly (53 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       39 passed, 39 total
+Snapshots:   0 total
+Time:        3.004 s, estimated 4 s
+Ran all test suites matching /tests\\workout.integration.test.js/i.

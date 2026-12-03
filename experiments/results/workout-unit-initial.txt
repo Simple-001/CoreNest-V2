@@ -1,0 +1,65 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand tests/workout.unit.test.js
+
+PASS tests/workout.unit.test.js
+  BMI Calculation
+    √ WG-01: Calculates correct BMI for 175 cm and 70 kg (2 ms)
+    √ WG-02: Calculates correct BMI for 180 cm and 90 kg (1 ms)
+    √ WG-03: Supports decimal measurements
+    √ WG-04: BMI 18.49 belongs to Underweight (1 ms)
+    √ WG-04: BMI 18.5 belongs to Normal weight
+    √ WG-04: BMI 24.99 belongs to Normal weight
+    √ WG-04: BMI 25 belongs to Overweight (1 ms)
+    √ WG-04: BMI 29.99 belongs to Overweight
+    √ WG-04: BMI 30 belongs to Obesity range
+  Measurement Validation
+    √ WG-05: Rejects invalid measurements (13 ms)
+    √ WG-06: Rejects invalid measurements (1 ms)
+    √ WG-07: Rejects invalid measurements
+    √ WG-08: Rejects invalid measurements (1 ms)
+    √ WG-09: Rejects invalid measurements
+    √ WG-10: Rejects invalid measurements
+    √ WG-11: Rejects invalid measurements (1 ms)
+    √ WG-12: Rejects invalid measurements
+    √ WG-13: Rejects invalid measurements
+    √ WG-14: Rejects invalid measurements
+    √ WG-15: Rejects invalid measurements
+    √ WG-16: Rejects invalid measurements (1 ms)
+    √ WG-17: Rejects invalid measurements
+    √ WG-18: Rejects invalid measurements
+    √ WG-19: Accepts minimum measurement limits (1 ms)
+    √ WG-20: Accepts maximum measurement limits
+  Form Validation
+    √ WG-21: Rejects missing field height (1 ms)
+    √ WG-21: Rejects missing field weight
+    √ WG-21: Rejects missing field experience (1 ms)
+    √ WG-21: Rejects missing field break
+    √ WG-21: Rejects missing field location (1 ms)
+    √ WG-21: Rejects missing field gender
+    √ WG-22: Rejects invalid dropdown selection
+    √ WG-23: Rejects invalid dropdown selection
+    √ WG-24: Rejects invalid dropdown selection (1 ms)
+    √ WG-25: Rejects invalid dropdown selection
+    √ WG-26: Rejects empty form (1 ms)
+    √ WG-27: Rejects null input
+  Workout Recommendation Logic
+    √ WG-28: Generates correct beginner gym workout (1 ms)
+    √ WG-29: Generates correct home workout
+    √ WG-30: Intermediate user receives higher volume
+    √ WG-31: Advanced user receives progressive workout
+    √ WG-32: Recent workout break reduces training volume
+    √ WG-33: Generates workout for gender male (1 ms)
+    √ WG-33: Generates workout for gender female
+    √ WG-33: Generates workout for gender other
+  Side Effect Prevention
+    √ WG-34: Does not modify original input
+    √ WG-35: Same input produces same recommendation (1 ms)
+    √ WG-36: Separate calls do not share workout state
+    √ WG-37: Invalid submission does not affect next valid submission (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       49 passed, 49 total
+Snapshots:   0 total
+Time:        0.462 s, estimated 1 s
+Ran all test suites matching /tests\\workout.unit.test.js/i.

@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workout Generator | CoreNest</title>
+
+    <link rel="stylesheet" href="Generate.css">
+    <script src="Generate.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            Core<span>Nest</span>
+        </a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="Generate.html" class="active">
+                Workout Generator
+            </a>
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">BUILD YOUR BETTER SELF</p>
+
+            <h1>Personalized <span>Workout Generator</span></h1>
+
+            <p>
+                Generate a workout plan based on your body
+                measurements, fitness experience and preferences.
+            </p>
+
+            <p id="welcomeMessage"></p>
+        </section>
+
+        <section class="generator-container">
+
+            <div class="form-card">
+
+                <h2>Your Fitness Profile</h2>
+
+                <p class="subtitle">
+                    Complete the form to generate your recommendation.
+                </p>
+
+                <form id="workoutForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+
+                            <input
+                                type="number"
+                                id="height"
+                                name="height"
+                                placeholder="e.g. 175"
+                                min="100"
+                                max="250"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+
+                            <input
+                                type="number"
+                                id="weight"
+                                name="weight"
+                                placeholder="e.g. 70"
+                                min="25"
+                                max="350"
+                                step="any"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">
+                                Fitness Experience
+                            </label>
+
+                            <select
+                                id="experience"
+                                name="experience"
+                                required
+                            >
+                                <option value="">Select experience</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="pro">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="break">
+                                Recent Workout Break?
+                            </label>
+
+                            <select id="break" name="break" required>
+                                <option value="">Select an option</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">
+                                Workout Location
+                            </label>
+
+                            <select id="location" name="location" required>
+                                <option value="">Select location</option>
+                                <option value="home">Home</option>
+                                <option value="gym">Gym</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+
+                            <select id="gender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <p class="disclaimer">
+                        This tool provides general fitness guidance
+                        for adults aged 20 and older. BMI is a
+                        screening measure, not a medical diagnosis.
+                    </p>
+
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="primary-btn"
+                        disabled
+                    >
+                        Generate Recommendation
+                    </button>
+
+                    <p id="formMessage" role="status"></p>
+
+                </form>
+
+            </div>
+
+            <section id="recommendationContainer" hidden>
+
+                <div class="result-card">
+
+                    <h2>Your Fitness Recommendation</h2>
+
+                    <div class="result-grid">
+
+                        <div class="stat-card">
+                            <p>Your BMI</p>
+                            <h3 id="bmiValue">--</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>BMI Category</p>
+                            <h3 id="bmiCategory">--</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="goal-card">
+                        <h3>Recommended Goal</h3>
+                        <p id="recommendedGoal"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="generateWorkout"
+                        class="primary-btn"
+                    >
+                        View Workout Plan
+                    </button>
+
+                    <p id="savedStatus" role="status"></p>
+
+                </div>
+
+            </section>
+
+            <section id="workoutResult" hidden>
+
+                <div class="result-card">
+
+                    <h2 id="workoutTitle">Your Workout Plan</h2>
+
+                    <p id="workoutFrequency"></p>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Exercise</th>
+                                    <th>Sets</th>
+                                    <th>Reps</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="exerciseList"></tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="guidance-card">
+                        <h3>Training Guidance</h3>
+                        <p id="workoutGuidance"></p>
+                        <p id="cardioGuidance"></p>
+                        <p id="safetyGuidance"></p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CoreNest | Build Your Better Self</p>
+    </footer>
+
+</body>
+</html>
