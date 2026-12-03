@@ -1,0 +1,11 @@
+require('dotenv').config();
+const {Pool}=require('pg');const request=require('supertest');const bcrypt=require('bcryptjs');const fs=require('fs');const path=require('path');const {createApp}=require('../Backend/app');
+let pool,app;const email='test-'+Date.now()+'@example.com';const user={name:'Test User',email,password:'Password123',confirmPassword:'Password123'};
+beforeAll(async()=>{if(!process.env.TEST_DATABASE_URL)throw Error('Set TEST_DATABASE_URL');if(new URL(process.env.TEST_DATABASE_URL).pathname!=='/corenest_test')throw Error('Only corenest_test allowed');pool=new Pool({connectionString:process.env.TEST_DATABASE_URL});await pool.query(fs.readFileSync(path.join(__dirname,'../Database/schema.sql'),'utf8'));app=createApp({pool,secret:'test-only-secret-at-least-32-characters'});});
+afterAll(async()=>{if(pool){await pool.query('DELETE FROM users WHERE email=$1',[email]);await pool.end();}});
+test('registration persists hashed password',async()=>{await request(app).post('/api/register').send(user).expect(201);const {rows}=await pool.query('SELECT password_hash FROM users WHERE email=$1',[email]);expect(rows).toHaveLength(1);expect(rows[0].password_hash).not.toBe(user.password);expect(await bcrypt.compare(user.password,rows[0].password_hash)).toBe(true);});
+test('duplicate email rejected',async()=>{await request(app).post('/api/register').send(user).expect(409);});
+test.each([{email:'bad'},{name:''},{password:'short',confirmPassword:'short'},{confirmPassword:'different'}])('invalid registration %j',async patch=>{await request(app).post('/api/register').send({...user,...patch}).expect(400);});
+test('wrong password rejected',async()=>{await request(app).post('/api/login').send({email,password:'password123'}).expect(401);});
+test('anonymous profile rejected',async()=>{await request(app).get('/api/me').expect(401);});
+test('login, persistent session, logout',async()=>{const agent=request.agent(app);await agent.post('/api/login').send({email,password:user.password}).expect(200);const r=await agent.get('/api/me').expect(200);expect(r.body.email).toBe(email);expect(r.body.password_hash).toBeUndefined();await agent.get('/api/me').expect(200);await agent.post('/api/logout').send({}).expect(200);await agent.get('/api/me').expect(401);});

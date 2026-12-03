@@ -1,0 +1,3 @@
+# CoreNest V2
+
+Create corenest_v2 and corenest_test in pgAdmin. In Git Bash from this folder run `cp .env.example .env`, edit both URLs and set a random session secret (generate with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`). URL-encode password special characters. Run `npm install`, `npm start`, then open http://localhost:3000. Do not use Live Server. Run `npm test` in a second terminal. Schema is created automatically. Missing original images, videos, footer.css and other feature pages must be copied from the old frontend. Remember me and password reset are deferred. Local development only; production requires HTTPS and additional hardening.

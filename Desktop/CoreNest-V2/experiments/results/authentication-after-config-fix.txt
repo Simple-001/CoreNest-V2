@@ -1,0 +1,20 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand
+
+PASS tests/auth.test.js
+  √ registration persists hashed password (530 ms)
+  √ duplicate email rejected (252 ms)
+  √ invalid registration {"email":"bad"} (7 ms)
+  √ invalid registration {"name":""} (4 ms)
+  √ invalid registration {"password":"short","confirmPassword":"short"} (3 ms)
+  √ invalid registration {"confirmPassword":"different"} (6 ms)
+  √ wrong password rejected (286 ms)
+  √ anonymous profile rejected (4 ms)
+  √ login, persistent session, logout (276 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        2.412 s
+Ran all test suites.
