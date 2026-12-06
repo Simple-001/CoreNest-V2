@@ -88,3 +88,66 @@ CREATE INDEX IF NOT EXISTS workout_logs_user_idx
 ON workout_logs (
     user_id, workout_date DESC, created_at DESC, id DESC
 );
+
+-- Testimonials & community reviews tables
+CREATE TABLE IF NOT EXISTS testimonials (
+    id SERIAL PRIMARY KEY,
+
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    headline VARCHAR(120) NOT NULL
+        CHECK (char_length(trim(headline)) >= 3),
+
+    rating INTEGER NOT NULL
+        CHECK (rating BETWEEN 1 AND 5),
+
+    category VARCHAR(40) NOT NULL
+        CHECK (category IN (
+            'workout_generator',
+            'weight_logger',
+            'workout_logger',
+            'nutrition',
+            'overall'
+        )),
+
+    role_or_goal VARCHAR(80) NOT NULL DEFAULT '',
+
+    transformation_highlight VARCHAR(80) NOT NULL DEFAULT '',
+
+    message TEXT NOT NULL
+        CHECK (char_length(trim(message)) BETWEEN 15 AND 1000),
+
+    helpful_count INTEGER NOT NULL DEFAULT 0
+        CHECK (helpful_count >= 0),
+
+    is_featured BOOLEAN NOT NULL DEFAULT FALSE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS testimonial_helpful_votes (
+    testimonial_id INTEGER NOT NULL
+        REFERENCES testimonials(id) ON DELETE CASCADE,
+
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    PRIMARY KEY (testimonial_id, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS testimonials_created_idx
+ON testimonials (created_at DESC, id DESC);
+
+CREATE INDEX IF NOT EXISTS testimonials_rating_idx
+ON testimonials (rating DESC, helpful_count DESC, id DESC);
+
+CREATE INDEX IF NOT EXISTS testimonials_user_idx
+ON testimonials (user_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS testimonials_category_idx
+ON testimonials (category, created_at DESC);
