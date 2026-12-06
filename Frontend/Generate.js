@@ -1,5 +1,5 @@
 
-// ======================================
+ // ======================================
 // CoreNest Workout Generator
 // ======================================
 
@@ -12,10 +12,6 @@ const recommendationContainer =
 
 const workoutResult =
     document.getElementById('workoutResult');
-
-const generateWorkoutBtn =
-    document.getElementById('generateWorkout');
-
 
 let currentRecommendation = null;
 let authenticated = false;
@@ -58,6 +54,10 @@ function showMessage(message, type = '') {
     formMessage.className = type;
 }
 
+// ======================================
+// Handle Unauthorized Users
+// ======================================
+
 function handleUnauthorized() {
     authenticated = false;
     currentRecommendation = null;
@@ -65,11 +65,19 @@ function handleUnauthorized() {
     submitBtn.disabled = true;
 
     form.reset();
+    updateFormMode(false);
+
+    document.getElementById('exerciseList')
+        .replaceChildren();
+
+    document.getElementById('savedStatus')
+        .textContent = '';
 
     recommendationContainer.hidden = true;
     workoutResult.hidden = true;
 
-    document.getElementById('welcomeMessage').textContent = '';
+    document.getElementById('welcomeMessage')
+        .textContent = '';
 
     showMessage(
         'Please log in through the homepage first.',
@@ -119,7 +127,8 @@ async function loadLatestRecommendation() {
             '/api/workouts/latest'
         );
 
-        // Convert database fields into frontend fields
+        // Convert PostgreSQL fields into frontend fields
+
         const recommendation = {
             id: saved.id,
             height: Number(saved.height_cm),
@@ -136,6 +145,7 @@ async function loadLatestRecommendation() {
         };
 
         // Restore previously submitted form values
+
         document.getElementById('height').value =
             recommendation.height;
 
@@ -154,13 +164,17 @@ async function loadLatestRecommendation() {
         document.getElementById('gender').value =
             recommendation.gender;
 
+        // Automatically display the saved workout
+
         displayRecommendation(recommendation);
 
         document.getElementById('savedStatus').textContent =
             'Your previous recommendation has been restored.';
 
     } catch (error) {
-        // A new user may not have a saved recommendation
+
+        // New users may not have a saved recommendation
+
         if (error.status === 404) {
             return;
         }
@@ -174,6 +188,7 @@ async function loadLatestRecommendation() {
 // ======================================
 
 form.addEventListener('submit', async event => {
+
     event.preventDefault();
 
     if (!authenticated || submitBtn.disabled) {
@@ -206,7 +221,8 @@ form.addEventListener('submit', async event => {
             document.getElementById('gender').value
     };
 
-    // Frontend validation
+    // Validate height
+
     if (
         !Number.isFinite(input.height) ||
         input.height < 100 ||
@@ -219,6 +235,8 @@ form.addEventListener('submit', async event => {
 
         return;
     }
+
+    // Validate weight
 
     if (
         !Number.isFinite(input.weight) ||
@@ -239,6 +257,9 @@ form.addEventListener('submit', async event => {
     showMessage('');
 
     try {
+
+        // Generate and save the updated workout
+
         const recommendation = await apiRequest(
             '/api/workouts/generate',
             {
@@ -246,6 +267,8 @@ form.addEventListener('submit', async event => {
                 body: JSON.stringify(input)
             }
         );
+
+        // Display the updated workout immediately
 
         displayRecommendation(recommendation);
 
@@ -257,12 +280,15 @@ form.addEventListener('submit', async event => {
         document.getElementById('savedStatus').textContent =
             'Your recommendation has been saved to your account.';
 
+        // Scroll back to the updated recommendation
+
         recommendationContainer.scrollIntoView({
             behavior: 'smooth',
             block: 'start'
         });
 
     } catch (error) {
+
         if (error.status === 401) {
             handleUnauthorized();
         } else {
@@ -270,8 +296,12 @@ form.addEventListener('submit', async event => {
         }
 
     } finally {
+
         submitBtn.disabled = !authenticated;
-        submitBtn.textContent = 'Generate Recommendation';
+
+        submitBtn.textContent = currentRecommendation
+            ? 'Generate Updated Workout'
+            : 'Generate Recommendation';
     }
 });
 
@@ -280,6 +310,7 @@ form.addEventListener('submit', async event => {
 // ======================================
 
 function displayRecommendation(recommendation) {
+
     currentRecommendation = recommendation;
 
     document.getElementById('bmiValue').textContent =
@@ -293,17 +324,21 @@ function displayRecommendation(recommendation) {
 
     recommendationContainer.hidden = false;
 
-    // Hide previous workout until user requests new plan
-    workoutResult.hidden = true;
+    // Automatically render the complete workout
 
-    document.getElementById('exerciseList').replaceChildren();
+    renderWorkoutPlan();
+
+    // Change the form to update mode
+
+    updateFormMode(true);
 }
 
 // ======================================
 // Display Workout Plan
 // ======================================
 
-generateWorkoutBtn.addEventListener('click', () => {
+function renderWorkoutPlan() {
+
     if (!authenticated || !currentRecommendation) {
         return;
     }
@@ -319,9 +354,14 @@ generateWorkoutBtn.addEventListener('click', () => {
     const exerciseList =
         document.getElementById('exerciseList');
 
+    // Remove previously displayed exercise rows
+
     exerciseList.replaceChildren();
 
+    // Create the updated exercise table
+
     workout.exercises.forEach(exercise => {
+
         const row = document.createElement('tr');
 
         const name = document.createElement('td');
@@ -338,6 +378,8 @@ generateWorkoutBtn.addEventListener('click', () => {
         exerciseList.appendChild(row);
     });
 
+    // Display training guidance
+
     document.getElementById('workoutGuidance').textContent =
         workout.guidance;
 
@@ -348,19 +390,36 @@ generateWorkoutBtn.addEventListener('click', () => {
         workout.safety;
 
     workoutResult.hidden = false;
-
-    workoutResult.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-    });
-});
+}
 
 // ======================================
-// Logout
+// Update Form Mode
 // ======================================
 
-// Clear private UI when restored from browser history
+function updateFormMode(hasPlan) {
+
+    document.getElementById('formHeading').textContent =
+        hasPlan
+            ? 'Update Your Workout Plan'
+            : 'Your Fitness Profile';
+
+    document.getElementById('formSubtitle').textContent =
+        hasPlan
+            ? 'Adjust your saved details to generate a new workout.'
+            : 'Complete the form to generate your recommendation.';
+
+    submitBtn.textContent =
+        hasPlan
+            ? 'Generate Updated Workout'
+            : 'Generate Recommendation';
+}
+
+// ======================================
+// Browser History Security
+// ======================================
+
 window.addEventListener('pageshow', event => {
+
     if (event.persisted) {
         handleUnauthorized();
         initializePage();

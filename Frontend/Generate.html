@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,10 +17,7 @@
 
 <body>
 
-    <header class="navbar">
-        <a href="/" class="logo">
-            Core<span>Nest</span>
-        </a>
+    <header>
 
         <nav>
             <a href="/">Home</a>
@@ -33,7 +29,7 @@
         </nav>
     </header>
 
-    <main>
+    <main style="padding-top: 100px;">
 
         <section class="hero">
             <p class="eyebrow">BUILD YOUR BETTER SELF</p>
@@ -50,11 +46,77 @@
 
         <section class="generator-container">
 
+            <section id="recommendationContainer" hidden style="scroll-margin-top: 115px;">
+
+                <div class="result-card">
+
+                    <h2>Your Current Workout Recommendation</h2>
+
+                    <div class="result-grid">
+
+                        <div class="stat-card">
+                            <p>Your BMI</p>
+                            <h3 id="bmiValue">--</h3>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>BMI Category</p>
+                            <h3 id="bmiCategory">--</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="goal-card">
+                        <h3>Recommended Goal</h3>
+                        <p id="recommendedGoal"></p>
+                    </div>
+
+                    <p id="savedStatus" role="status"></p>
+
+                </div>
+
+            </section>
+
+            <section id="workoutResult" hidden>
+
+                <div class="result-card">
+
+                    <h2 id="workoutTitle">Your Workout Plan</h2>
+
+                    <p id="workoutFrequency"></p>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Exercise</th>
+                                    <th>Sets</th>
+                                    <th>Reps</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="exerciseList"></tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="guidance-card">
+                        <h3>Training Guidance</h3>
+                        <p id="workoutGuidance"></p>
+                        <p id="cardioGuidance"></p>
+                        <p id="safetyGuidance"></p>
+                    </div>
+
+                </div>
+
+            </section>
+
             <div class="form-card">
 
-                <h2>Your Fitness Profile</h2>
+                <h2 id="formHeading">Your Fitness Profile</h2>
 
-                <p class="subtitle">
+                <p class="subtitle" id="formSubtitle">
                     Complete the form to generate your recommendation.
                 </p>
 
@@ -166,80 +228,6 @@
                 </form>
 
             </div>
-
-            <section id="recommendationContainer" hidden>
-
-                <div class="result-card">
-
-                    <h2>Your Fitness Recommendation</h2>
-
-                    <div class="result-grid">
-
-                        <div class="stat-card">
-                            <p>Your BMI</p>
-                            <h3 id="bmiValue">--</h3>
-                        </div>
-
-                        <div class="stat-card">
-                            <p>BMI Category</p>
-                            <h3 id="bmiCategory">--</h3>
-                        </div>
-
-                    </div>
-
-                    <div class="goal-card">
-                        <h3>Recommended Goal</h3>
-                        <p id="recommendedGoal"></p>
-                    </div>
-
-                    <button
-                        type="button"
-                        id="generateWorkout"
-                        class="primary-btn"
-                    >
-                        View Workout Plan
-                    </button>
-
-                    <p id="savedStatus" role="status"></p>
-
-                </div>
-
-            </section>
-
-            <section id="workoutResult" hidden>
-
-                <div class="result-card">
-
-                    <h2 id="workoutTitle">Your Workout Plan</h2>
-
-                    <p id="workoutFrequency"></p>
-
-                    <div class="table-container">
-
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Exercise</th>
-                                    <th>Sets</th>
-                                    <th>Reps</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="exerciseList"></tbody>
-                        </table>
-
-                    </div>
-
-                    <div class="guidance-card">
-                        <h3>Training Guidance</h3>
-                        <p id="workoutGuidance"></p>
-                        <p id="cardioGuidance"></p>
-                        <p id="safetyGuidance"></p>
-                    </div>
-
-                </div>
-
-            </section>
 
         </section>
 
