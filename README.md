@@ -142,3 +142,48 @@ Run PostgreSQL integration tests (requires `TEST_DATABASE_URL` pointing to `core
 ```bash
 npm test -- tests/testimonials.integration.test.js
 ```
+
+---
+
+## Workout Logger Module
+
+The Workout Logger lets authenticated users record their strength training sessions—exercise name, weight used, sets completed, reps performed, date, and optional notes—and view all logged workouts and summary statistics in a single place.
+
+### Features
+
+- Log exercises with weight (`0–1000 kg`, supporting `0 kg` for bodyweight exercises), sets (`1–100`), reps (`1–1000`), workout date, and optional notes.
+- Automatic per-entry volume calculation (`weight × sets × reps`) and aggregate statistics (`totalWorkouts`, `totalSets`, `totalReps`, `totalVolume`, `uniqueExercises`, `heaviestWeight`, `lastWorkoutDate`).
+- Single unified workout log dashboard (`Frontend/WorkoutLogger.html`, also served at `/WorkoutLoggerr.html`) with quick-pick exercise chips, live session volume preview, exercise/date filters, edit/delete actions, and a daily training volume chart.
+- Frontend and backend validation with PostgreSQL `CHECK` constraints (`workout_logs` table in `Database/schema.sql`).
+- Session-based authentication and user-specific data isolation.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/workout-logs` | Retrieve all logged workouts and aggregate statistics for the authenticated user |
+| POST | `/api/workout-logs` | Log a new workout entry |
+| PUT | `/api/workout-logs/:id` | Update a workout entry owned by the authenticated user |
+| DELETE | `/api/workout-logs/:id` | Delete a workout entry owned by the authenticated user |
+
+All workout logger endpoints require authentication.
+
+### Key Files
+
+- Frontend: `Frontend/WorkoutLogger.html`, `Frontend/WorkoutLogger.css`, `Frontend/WorkoutLogger.js`
+- Backend: `Backend/workoutLoggerService.js`, `Backend/workoutLoggerRoutes.js`, `Backend/app.js`
+- Database: `Database/schema.sql` (`workout_logs` table and `workout_logs_user_idx` index)
+
+### Running Workout Logger Tests
+
+Run Workout Logger unit tests:
+
+```bash
+npm test -- tests/workoutLogger.unit.test.js
+```
+
+Run Workout Logger integration tests (requires `TEST_DATABASE_URL` pointing to `corenest_test`):
+
+```bash
+npm test -- tests/workoutLogger.integration.test.js
+```
