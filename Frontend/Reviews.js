@@ -305,11 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
       helpfulBtn.type = 'button';
       helpfulBtn.className = `helpful-btn${item.viewerHasVotedHelpful ? ' is-voted' : ''}`;
       helpfulBtn.textContent = `\uD83D\uDC4D ${item.helpfulCount} Helpful`;
-      helpfulBtn.addEventListener('click', () => {
-        if (typeof window.__cnHandleHelpful === 'function') {
-          window.__cnHandleHelpful(item.id);
-        }
-      });
+      helpfulBtn.addEventListener('click', () => handleHelpful(item.id));
       actions.appendChild(helpfulBtn);
 
       if (item.isOwner) {
@@ -317,11 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
         editBtn.type = 'button';
         editBtn.className = 'card-action-btn';
         editBtn.textContent = 'Edit';
-        editBtn.addEventListener('click', () => {
-          if (typeof window.__cnStartEdit === 'function') {
-            window.__cnStartEdit(item);
-          }
-        });
+        editBtn.addEventListener('click', () => startEdit(item));
         actions.appendChild(editBtn);
 
         const deleteBtn = document.createElement('button');
@@ -329,11 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const isConfirming = state.confirmDeleteId === item.id;
         deleteBtn.className = `card-action-btn ${isConfirming ? 'confirm-delete-btn' : 'delete-btn'}`;
         deleteBtn.textContent = isConfirming ? 'Confirm Delete' : 'Delete';
-        deleteBtn.addEventListener('click', () => {
-          if (typeof window.__cnHandleDelete === 'function') {
-            window.__cnHandleDelete(item.id);
-          }
-        });
+        deleteBtn.addEventListener('click', () => handleDelete(item.id));
         actions.appendChild(deleteBtn);
       }
 
@@ -478,17 +466,249 @@ document.addEventListener('DOMContentLoaded', () => {
     loadTestimonials(false);
   });
 
-  window.__cnReviewsContext = {
-    state,
-    els,
-    apiRequest,
-    renderStarsText,
-    showFeedStatus,
-    loadTestimonials,
-    loadSpotlights,
-    CATEGORY_LABELS,
-    RATING_LABELS
-  };
+  function showFormFeedback(message, type = '') {
+    els.formFeedback.textContent = message;
+    els.formFeedback.className = `form-feedback ${type}`.trim();
+  }
+
+  function updateStarPicker(rating, previewOnly = false) {
+    const target = Number(rating);
+    const starButtons = els.starPicker.querySelectorAll('.star-btn');
+
+    starButtons.forEach(btn => {
+      const value = Number(btn.dataset.value);
+      btn.classList.toggle('active', value <= target);
+      if (!previewOnly) {
+        btn.setAttribute('aria-checked', String(value === target));
+      }
+    });
+
+    els.starPickerLabel.textContent = RATING_LABELS[target] || RATING_LABELS[5];
+    if (!previewOnly) {
+      state.selectedRatingInput = target;
+      updateLivePreview();
+    }
+  }
+
+  function updateLivePreview() {
+    const rating = state.selectedRatingInput;
+    const category = els.categoryInput.value;
+    const role = els.roleInput.value.trim();
+    const headline = els.headlineInput.value.trim();
+    const highlight = els.highlightInput.value.trim();
+    const message = els.messageInput.value.trim();
+
+    els.previewStars.textContent = renderStarsText(rating);
+    els.previewCategory.textContent = CATEGORY_LABELS[category] || 'CoreNest';
+    els.previewGoal.textContent = role || 'Fitness Member';
+    els.previewHeadline.textContent = headline || 'Your headline appears here...';
+    els.previewMessage.textContent =
+      message ||
+      'Start typing your CoreNest story to preview how it will appear in the community feed.';
+
+    if (highlight) {
+      els.previewHighlight.hidden = false;
+      els.previewHighlight.textContent = highlight;
+    } else {
+      els.previewHighlight.hidden = true;
+      els.previewHighlight.textContent = '';
+    }
+
+    els.charCounter.textContent = `${els.messageInput.value.length} / 1000`;
+  }
+
+  function resetComposer() {
+    state.editingId = null;
+    els.form.reset();
+    els.categoryInput.value = 'workout_generator';
+    els.formModeTitle.textContent = 'Write a Testimonial';
+    els.submitBtn.textContent = 'Publish Testimonial';
+    els.cancelEditBtn.hidden = true;
+    updateStarPicker(5);
+    updateLivePreview();
+  }
+
+  function startEdit(item) {
+    state.editingId = item.id;
+    els.formModeTitle.textContent = 'Edit Your Testimonial';
+    els.submitBtn.textContent = 'Save Changes';
+    els.cancelEditBtn.hidden = false;
+
+    els.categoryInput.value = item.category;
+    els.roleInput.value = item.roleOrGoal || '';
+    els.headlineInput.value = item.headline;
+    els.highlightInput.value = item.transformationHighlight || '';
+    els.messageInput.value = item.message;
+
+    updateStarPicker(item.rating);
+    updateLivePreview();
+    showFormFeedback('');
+
+    document.getElementById('shareSection').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+  async function handleHelpful(id) {
+    if (!state.user) {
+      showFeedStatus('Please log in to mark testimonials as helpful.', 'error');
+      return;
+    }
+
+    try {
+      const updated = await apiRequest(`/api/testimonials/${id}/helpful`, {
+        method: 'POST',
+        body: JSON.stringify({})
+      });
+
+      state.testimonials = state.testimonials.map(item =>
+        item.id === id
+          ? {
+              ...item,
+              helpfulCount: updated.helpfulCount,
+              viewerHasVotedHelpful: updated.viewerHasVotedHelpful
+            }
+          : item
+      );
+      renderFeed();
+    } catch (error) {
+      showFeedStatus(error.message || 'Unable to update helpful vote.', 'error');
+    }
+  }
+
+  async function handleDelete(id) {
+    if (state.confirmDeleteId !== id) {
+      state.confirmDeleteId = id;
+      renderFeed();
+      return;
+    }
+
+    try {
+      await apiRequest(`/api/testimonials/${id}`, {
+        method: 'DELETE'
+      });
+
+      state.confirmDeleteId = null;
+      if (state.editingId === id) {
+        resetComposer();
+      }
+      showFeedStatus('Your testimonial has been deleted.', 'success');
+      await Promise.all([loadSpotlights(), loadTestimonials(true)]);
+    } catch (error) {
+      state.confirmDeleteId = null;
+      showFeedStatus(error.message || 'Unable to delete testimonial.', 'error');
+      renderFeed();
+    }
+  }
+
+  // Interactive star rating picker
+  els.starPicker.addEventListener('click', event => {
+    const btn = event.target.closest('.star-btn');
+    if (!btn) return;
+    updateStarPicker(Number(btn.dataset.value));
+  });
+
+  els.starPicker.addEventListener('mouseover', event => {
+    const btn = event.target.closest('.star-btn');
+    if (!btn) return;
+    updateStarPicker(Number(btn.dataset.value), true);
+  });
+
+  els.starPicker.addEventListener('mouseleave', () => {
+    updateStarPicker(state.selectedRatingInput);
+  });
+
+  els.starPicker.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      updateStarPicker(Math.min(5, state.selectedRatingInput + 1));
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      updateStarPicker(Math.max(1, state.selectedRatingInput - 1));
+    }
+  });
+
+  [
+    els.categoryInput,
+    els.roleInput,
+    els.headlineInput,
+    els.highlightInput,
+    els.messageInput
+  ].forEach(input => {
+    input.addEventListener('input', updateLivePreview);
+    input.addEventListener('change', updateLivePreview);
+  });
+
+  els.cancelEditBtn.addEventListener('click', () => {
+    resetComposer();
+    showFormFeedback('');
+  });
+
+  els.form.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    if (!state.user) {
+      showFormFeedback('Please log in first to publish your testimonial.', 'error');
+      els.guestAuthNotice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const payload = {
+      rating: state.selectedRatingInput,
+      category: els.categoryInput.value,
+      roleOrGoal: els.roleInput.value.trim(),
+      headline: els.headlineInput.value.trim(),
+      transformationHighlight: els.highlightInput.value.trim(),
+      message: els.messageInput.value.trim()
+    };
+
+    if (payload.headline.length < 3 || payload.headline.length > 120) {
+      showFormFeedback('Headline must be between 3 and 120 characters.', 'error');
+      els.headlineInput.focus();
+      return;
+    }
+
+    if (payload.message.length < 15 || payload.message.length > 1000) {
+      showFormFeedback('Your story must be between 15 and 1000 characters.', 'error');
+      els.messageInput.focus();
+      return;
+    }
+
+    const isEditing = state.editingId !== null;
+    els.submitBtn.disabled = true;
+    els.submitBtn.textContent = isEditing ? 'Saving...' : 'Publishing...';
+    showFormFeedback('');
+
+    try {
+      if (isEditing) {
+        await apiRequest(`/api/testimonials/${state.editingId}`, {
+          method: 'PUT',
+          body: JSON.stringify(payload)
+        });
+        showFormFeedback('Your testimonial has been updated!', 'success');
+      } else {
+        await apiRequest('/api/testimonials', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        showFormFeedback('Thank you! Your testimonial is now live.', 'success');
+      }
+
+      resetComposer();
+      await Promise.all([loadSpotlights(), loadTestimonials(true)]);
+    } catch (error) {
+      showFormFeedback(error.message || 'Could not save your testimonial.', 'error');
+    } finally {
+      els.submitBtn.disabled = false;
+      els.submitBtn.textContent = state.editingId !== null
+        ? 'Save Changes'
+        : 'Publish Testimonial';
+    }
+  });
+
+  updateStarPicker(5);
+  updateLivePreview();
 
   (async () => {
     await checkAuth();
