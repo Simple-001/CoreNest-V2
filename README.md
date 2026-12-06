@@ -101,3 +101,44 @@ Testing reports are available in the `experiments/results/` directory:
 ### Continuous Integration
 
 GitHub Actions is configured to automatically execute automated tests using Node.js and a dedicated PostgreSQL service. The expanded Workout Generator test suite will be verified in the CI/CD pipeline after the changes are pushed to GitHub.
+
+---
+
+## Testimonials Module
+
+The Testimonials module (`Frontend/Reviews.html`, `Frontend/Reviews.css`, `Frontend/Reviews.js`, `Backend/testimonialRoutes.js`, `Backend/testimonialService.js`) lets CoreNest members share verified transformation stories and browse community ratings.
+
+### Features
+
+- Public community feed with live average rating, 5-star percentage, and interactive star-rating distribution bars.
+- Category filtering (`workout_generator`, `weight_logger`, `workout_logger`, `nutrition`, `overall`), search, sorting (`newest`, `highest`, `helpful`), and pagination.
+- Authenticated testimonial creation, editing, and deletion with strict server-side ownership checks and input validation.
+- Atomic per-user helpful voting (`testimonial_helpful_votes` table) preventing duplicate votes.
+- Interactive star-rating picker, live card preview, character counter, and two-click inline delete confirmation.
+- Optional local demo seed script at `Database/seed_testimonials.sql`.
+
+### API Endpoints
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| GET | `/api/testimonials` | Public | List testimonials with filters, search, sorting, pagination, and community stats |
+| GET | `/api/testimonials/featured` | Public | Retrieve top featured and highest-rated testimonials |
+| GET | `/api/testimonials/mine` | Required | Retrieve the authenticated user's testimonials |
+| POST | `/api/testimonials` | Required | Publish a new testimonial |
+| PUT | `/api/testimonials/:id` | Required | Update a testimonial owned by the authenticated user |
+| DELETE | `/api/testimonials/:id` | Required | Delete a testimonial owned by the authenticated user |
+| POST | `/api/testimonials/:id/helpful` | Required | Toggle a helpful vote on a testimonial |
+
+### Running Testimonial Tests
+
+Run testimonial unit and route tests locally (no PostgreSQL instance required):
+
+```bash
+npm test -- tests/testimonials.unit.test.js tests/testimonials.routes.test.js
+```
+
+Run PostgreSQL integration tests (requires `TEST_DATABASE_URL` pointing to `corenest_test`):
+
+```bash
+npm test -- tests/testimonials.integration.test.js
+```
