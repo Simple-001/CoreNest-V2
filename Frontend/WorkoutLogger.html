@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Logger | CoreNest</title>
+  <link rel="stylesheet" href="WorkoutLogger.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="logo">Core<span>Nest</span></a>
+      </div>
+
+      <div class="nav-right">
+        <a href="index.html" class="navRight">Home</a>
+        <a href="Generate.html" class="navRight">Workout Generator</a>
+        <a href="WeightLogger.html" class="navRight">Progress Tracker</a>
+        <a href="WorkoutLogger.html" class="navRight active">Log Workouts</a>
+
+        <div class="profile-menu">
+          <img src="images/icons8-human-head-48.png" alt="Profile" class="profile-pic" id="profileToggle">
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-video-wrap" aria-hidden="true">
+        <video autoplay loop muted playsinline src="videos/Workout-logger.mp4"></video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">TRACK EVERY SET &amp; REP</p>
+        <h1>Workout <span>Logger</span></h1>
+        <p class="hero-subtitle">
+          Log every exercise, weight used, sets completed, and reps performed in a single place.
+        </p>
+        <p id="welcomeMessage" class="welcome-message"></p>
+      </div>
+    </section>
+
+    <section class="logger-shell" aria-label="Workout Logger Workspace">
+      <div id="authNotice" class="auth-notice" hidden>
+        <p>Please log in to save and view your workout logs.</p>
+        <a href="login.html" class="primary-btn">Go to Login</a>
+      </div>
+
+      <div class="stats-grid" aria-label="Workout Summary Statistics">
+        <div class="stat-card">
+          <span>Workouts Logged</span>
+          <strong id="totalWorkouts">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Sets</span>
+          <strong id="totalSets">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Reps</span>
+          <strong id="totalReps">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Volume</span>
+          <strong id="totalVolume">0 kg</strong>
+        </div>
+        <div class="stat-card">
+          <span>Unique Exercises</span>
+          <strong id="uniqueExercises">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Heaviest Weight</span>
+          <strong id="heaviestWeight">—</strong>
+        </div>
+      </div>
+
+      <section class="panel form-panel" aria-labelledby="formHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="formHeading">Log a Workout</h2>
+            <p class="panel-subtitle">
+              Record your exercise, load, sets, and reps. Use 0 kg for bodyweight movements.
+            </p>
+          </div>
+          <div class="volume-pill" aria-live="polite">
+            <span>Session Volume</span>
+            <strong id="volumePreview">0 kg</strong>
+          </div>
+        </div>
+
+        <div class="quick-exercises" aria-label="Quick-fill exercises">
+          <span class="quick-label">Quick pick:</span>
+          <button type="button" class="chip-btn" data-exercise="Bench Press">Bench Press</button>
+          <button type="button" class="chip-btn" data-exercise="Barbell Squat">Barbell Squat</button>
+          <button type="button" class="chip-btn" data-exercise="Deadlift">Deadlift</button>
+          <button type="button" class="chip-btn" data-exercise="Overhead Press">Overhead Press</button>
+          <button type="button" class="chip-btn" data-exercise="Lat Pulldown">Lat Pulldown</button>
+          <button type="button" class="chip-btn" data-exercise="Push-Up">Push-Up</button>
+        </div>
+
+        <form id="workoutLogForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group form-group-wide">
+              <label for="exerciseInput">Exercise</label>
+              <input
+                type="text"
+                id="exerciseInput"
+                name="exercise"
+                list="exerciseSuggestions"
+                maxlength="100"
+                required
+                placeholder="e.g. Bench Press, Squat, Lat Pulldown"
+              >
+              <datalist id="exerciseSuggestions">
+                <option value="Bench Press">
+                <option value="Incline Dumbbell Press">
+                <option value="Barbell Squat">
+                <option value="Leg Press">
+                <option value="Deadlift">
+                <option value="Romanian Deadlift">
+                <option value="Overhead Press">
+                <option value="Barbell Row">
+                <option value="Seated Cable Row">
+                <option value="Lat Pulldown">
+                <option value="Pull-Up">
+                <option value="Push-Up">
+                <option value="Dumbbell Bicep Curl">
+                <option value="Tricep Pushdown">
+                <option value="Plank">
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label for="weightInput">Weight (kg)</label>
+              <input
+                type="number"
+                id="weightInput"
+                name="weight"
+                min="0"
+                max="1000"
+                step="0.5"
+                required
+                placeholder="e.g. 60"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="setsInput">Sets Done</label>
+              <input
+                type="number"
+                id="setsInput"
+                name="sets"
+                min="1"
+                max="100"
+                step="1"
+                required
+                placeholder="e.g. 3"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="repsInput">Reps per Set</label>
+              <input
+                type="number"
+                id="repsInput"
+                name="reps"
+                min="1"
+                max="1000"
+                step="1"
+                required
+                placeholder="e.g. 10"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="dateInput">Date</label>
+              <input
+                type="date"
+                id="dateInput"
+                name="date"
+                required
+              >
+            </div>
+
+            <div class="form-group form-group-wide">
+              <label for="notesInput">Notes (optional)</label>
+              <input
+                type="text"
+                id="notesInput"
+                name="notes"
+                maxlength="300"
+                placeholder="e.g. Controlled eccentric, felt strong"
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveWorkoutBtn" class="primary-btn">Log Workout</button>
+            <button type="button" id="cancelEditBtn" class="secondary-btn" hidden>Cancel Edit</button>
+          </div>
+
+          <p id="formStatus" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel chart-panel" aria-labelledby="chartHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="chartHeading">Training Volume Over Time</h2>
+            <p class="panel-subtitle">Daily total volume (Weight × Sets × Reps) across your logged sessions.</p>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="volumeChart" role="img" aria-label="Daily workout volume chart"></canvas>
+        </div>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="ledgerHeading">
+        <div class="panel-header ledger-header">
+          <div>
+            <h2 id="ledgerHeading">Unified Workout Log</h2>
+            <p class="panel-subtitle">All of your logged exercises stored in one place.</p>
+          </div>
+
+          <div class="filter-controls">
+            <input
+              type="search"
+              id="filterExerciseInput"
+              placeholder="Filter by exercise..."
+              aria-label="Filter workouts by exercise"
+            >
+            <input
+              type="date"
+              id="filterDateInput"
+              aria-label="Filter workouts by date"
+            >
+            <button type="button" id="clearFiltersBtn" class="secondary-btn">Clear</button>
+          </div>
+        </div>
+
+        <p id="emptyLogMessage" class="empty-state">No workouts logged yet. Add your first session above!</p>
+
+        <div class="table-wrap" id="logTableWrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Exercise</th>
+                <th scope="col">Weight</th>
+                <th scope="col">Sets</th>
+                <th scope="col">Reps</th>
+                <th scope="col">Volume</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="workoutLogBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>CoreNest</h2>
+        <p>AI-powered workout plans and progress tools to push your potential. Strength training, tracking, and nutrition – all in one place.</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Generate.html">Workout Generator</a></li>
+          <li><a href="WeightLogger.html">Weight Tracker</a></li>
+          <li><a href="WorkoutLogger.html">Workout Logger</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 CoreNest. Built with reps, rest and code.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="WorkoutLogger.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

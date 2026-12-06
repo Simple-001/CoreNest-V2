@@ -56,3 +56,35 @@ CREATE INDEX IF NOT EXISTS workout_user_idx
 ON workout_recommendations (
     user_id, created_at DESC, id DESC
 );
+
+-- Workout Logger table
+CREATE TABLE IF NOT EXISTS workout_logs (
+    id SERIAL PRIMARY KEY,
+
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    workout_date DATE NOT NULL DEFAULT CURRENT_DATE,
+
+    exercise_name VARCHAR(100) NOT NULL
+        CHECK (char_length(btrim(exercise_name)) BETWEEN 1 AND 100),
+
+    weight_kg NUMERIC(6,2) NOT NULL
+        CHECK (weight_kg >= 0 AND weight_kg <= 1000),
+
+    sets INTEGER NOT NULL
+        CHECK (sets BETWEEN 1 AND 100),
+
+    reps INTEGER NOT NULL
+        CHECK (reps BETWEEN 1 AND 1000),
+
+    notes VARCHAR(300) NOT NULL DEFAULT '',
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Improve user-specific workout log retrieval
+CREATE INDEX IF NOT EXISTS workout_logs_user_idx
+ON workout_logs (
+    user_id, workout_date DESC, created_at DESC, id DESC
+);
