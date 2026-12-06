@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials | CoreNest</title>
+  <link rel="stylesheet" href="Reviews.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="index.html" class="logo">Core<span>Nest</span></a>
+      </div>
+
+      <input type="checkbox" id="click">
+      <label for="click" class="check" aria-label="Toggle navigation">
+        <span>&#9776;</span>
+      </label>
+
+      <div class="nav-right">
+        <a href="index.html" class="navRight">Home</a>
+        <a href="Reviews.html" class="navRight active">Testimonials</a>
+        <a href="Generate.html" class="navRight">Workout Generator</a>
+        <a href="WeightLogger.html" class="navRight">Progress Tracker</a>
+
+        <div class="profile-menu"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="reviewsHero">
+      <video class="hero-video" autoplay loop muted playsinline src="videos/Reviews.mp4"></video>
+      <div class="hero-scrim"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">REAL MEMBERS &middot; REAL TRANSFORMATIONS</p>
+        <h1>Built by Reps. <span>Proven by Community.</span></h1>
+        <p class="hero-subtitle">
+          Discover how athletes, beginners, and everyday lifters use CoreNest to build structure,
+          track measurable progress, and stay consistent week after week.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#shareSection" class="btn btn-primary" id="heroShareBtn">Share Your Story</a>
+          <a href="#communityFeed" class="btn btn-secondary">Explore Reviews</a>
+        </div>
+
+        <div class="hero-trust-pill" id="heroTrustPill">
+          <span class="trust-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span id="heroTrustText">Loading community rating...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-section container" aria-labelledby="impactHeading">
+      <div class="impact-grid">
+        <div class="score-card">
+          <p class="section-kicker" id="impactHeading">COMMUNITY SCORE</p>
+          <div class="score-main">
+            <span class="score-number" id="avgRatingValue">0.0</span>
+            <div class="score-meta">
+              <div class="score-stars" id="avgRatingStars" aria-label="Average rating"></div>
+              <p id="totalReviewsLabel">0 verified member stories</p>
+            </div>
+          </div>
+
+          <div class="score-metrics">
+            <div class="metric-chip">
+              <strong id="fiveStarPercentValue">0%</strong>
+              <span>5-Star Reviews</span>
+            </div>
+            <div class="metric-chip">
+              <strong id="topCategoryValue">&mdash;</strong>
+              <span>Top Feature</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="breakdown-card">
+          <div class="breakdown-header">
+            <div>
+              <p class="section-kicker">RATING DISTRIBUTION</p>
+              <h2>Filter by Star Rating</h2>
+            </div>
+            <button type="button" class="clear-filter-btn" id="clearRatingBtn" hidden>
+              Clear star filter
+            </button>
+          </div>
+
+          <div class="rating-bars" id="ratingBars" role="group" aria-label="Rating breakdown">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spotlight-section container" aria-labelledby="spotlightHeading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">MEMBER SPOTLIGHTS</p>
+          <h2 id="spotlightHeading">Featured Transformations</h2>
+        </div>
+        <span class="section-badge" id="spotlightSourceBadge">Top Community Picks</span>
+      </div>
+
+      <div class="spotlight-grid" id="spotlightGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <section class="feed-section container" id="communityFeed" aria-labelledby="feedHeading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">VERIFIED FEED</p>
+          <h2 id="feedHeading">All Community Testimonials</h2>
+        </div>
+        <p class="feed-count" id="feedCountLabel">Showing 0 stories</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Filter by CoreNest feature">
+          <button type="button" class="pill active" data-category="">All Stories</button>
+          <button type="button" class="pill" data-category="workout_generator">Workout Generator</button>
+          <button type="button" class="pill" data-category="weight_logger">Weight Logger</button>
+          <button type="button" class="pill" data-category="workout_logger">Workout Logger</button>
+          <button type="button" class="pill" data-category="nutrition">Nutrition Center</button>
+          <button type="button" class="pill" data-category="overall">Overall CoreNest</button>
+        </div>
+
+        <div class="search-sort-row">
+          <div class="search-box">
+            <label for="searchInput" class="sr-only">Search testimonials</label>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search stories, goals, highlights, or members..."
+              maxlength="80"
+            >
+          </div>
+
+          <div class="sort-controls">
+            <label for="sortSelect" class="sr-only">Sort testimonials</label>
+            <select id="sortSelect">
+              <option value="newest">Newest First</option>
+              <option value="highest">Highest Rated</option>
+              <option value="helpful">Most Helpful</option>
+            </select>
+
+            <button type="button" id="myStoriesToggle" class="toggle-mine-btn" hidden>
+              My Stories
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="feedStatus" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No matching testimonials found</h3>
+        <p id="emptyStateText">Be the first CoreNest member to share your fitness transformation.</p>
+        <a href="#shareSection" class="btn btn-primary">Write a Testimonial</a>
+      </div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" hidden>
+        <button type="button" id="loadMoreBtn" class="btn btn-secondary">Load More Stories</button>
+      </div>
+    </section>
+
+    <section class="composer-section container" id="shareSection" aria-labelledby="composerHeading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">ADD YOUR VOICE</p>
+          <h2 id="composerHeading">Share Your CoreNest Experience</h2>
+        </div>
+      </div>
+
+      <div class="auth-notice" id="guestAuthNotice" hidden>
+        <div>
+          <strong>Want to publish your story?</strong>
+          <p>Sign in with your CoreNest account so your review carries a verified member badge and can be edited anytime.</p>
+        </div>
+        <div class="auth-notice-actions">
+          <a href="login.html" class="btn btn-primary">Log In</a>
+          <a href="register.html" class="btn btn-secondary">Create Account</a>
+        </div>
+      </div>
+
+      <div class="composer-grid">
+        <form id="testimonialForm" class="composer-card" novalidate>
+          <div class="composer-card-head">
+            <h3 id="formModeTitle">Write a Testimonial</h3>
+            <button type="button" id="cancelEditBtn" class="cancel-edit-btn" hidden>Cancel Edit</button>
+          </div>
+
+          <div class="form-group">
+            <label id="ratingGroupLabel">Your Rating <span class="required">*</span></label>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-labelledby="ratingGroupLabel">
+              <button type="button" class="star-btn active" data-value="1" aria-label="1 star" aria-checked="false" role="radio">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="2" aria-label="2 stars" aria-checked="false" role="radio">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="3" aria-label="3 stars" aria-checked="false" role="radio">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="4" aria-label="4 stars" aria-checked="false" role="radio">&#9733;</button>
+              <button type="button" class="star-btn active" data-value="5" aria-label="5 stars" aria-checked="true" role="radio">&#9733;</button>
+              <span class="star-label" id="starPickerLabel">5 / 5 &mdash; Life-changing</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="categoryInput">CoreNest Feature <span class="required">*</span></label>
+              <select id="categoryInput" name="category" required>
+                <option value="workout_generator">Workout Generator</option>
+                <option value="weight_logger">Weight Logger</option>
+                <option value="workout_logger">Workout Logger</option>
+                <option value="nutrition">Nutrition Center</option>
+                <option value="overall">Overall CoreNest</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="roleInput">Training Goal or Focus</label>
+              <input
+                type="text"
+                id="roleInput"
+                name="roleOrGoal"
+                placeholder="e.g. Strength &amp; Hypertrophy"
+                maxlength="80"
+              >
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="headlineInput">Headline <span class="required">*</span></label>
+              <input
+                type="text"
+                id="headlineInput"
+                name="headline"
+                placeholder="Summarize your result in one punchy line"
+                minlength="3"
+                maxlength="120"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="highlightInput">Transformation Milestone</label>
+              <input
+                type="text"
+                id="highlightInput"
+                name="transformationHighlight"
+                placeholder="e.g. -8 kg in 12 weeks / 90-day streak"
+                maxlength="80"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="messageInput">Your Story <span class="required">*</span></label>
+              <span class="char-counter" id="charCounter">0 / 1000</span>
+            </div>
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="5"
+              placeholder="Share what changed for you, what feature helped most, and what kept you consistent..."
+              minlength="15"
+              maxlength="1000"
+              required
+            ></textarea>
+          </div>
+
+          <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+          <button type="submit" id="submitTestimonialBtn" class="btn btn-primary submit-btn">
+            Publish Testimonial
+          </button>
+        </form>
+
+        <aside class="preview-column" aria-label="Live testimonial card preview">
+          <p class="section-kicker">LIVE CARD PREVIEW</p>
+          <article class="testimonial-card preview-card" id="livePreviewCard">
+            <div class="card-top">
+              <div class="author-block">
+                <div class="avatar-circle" id="previewAvatar">CN</div>
+                <div>
+                  <h3 id="previewAuthor">CoreNest Member</h3>
+                  <p class="author-goal" id="previewGoal">Fitness Member</p>
+                </div>
+              </div>
+              <span class="verified-pill">Verified</span>
+            </div>
+
+            <div class="card-badges">
+              <span class="category-chip" id="previewCategory">Workout Generator</span>
+              <span class="highlight-chip" id="previewHighlight" hidden></span>
+            </div>
+
+            <div class="card-stars" id="previewStars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h4 class="card-headline" id="previewHeadline">Your headline appears here...</h4>
+            <p class="card-message" id="previewMessage">
+              Start typing your CoreNest story to preview how it will appear in the community feed.
+            </p>
+            <div class="card-footer">
+              <span class="card-date">Just now</span>
+              <span class="preview-helpful-tag">&#128077; 0 Helpful</span>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>CoreNest</h2>
+        <p>AI-powered workout plans to push your potential. Strength training, mobility, nutrition &ndash; all at one place.</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Reviews.html">Testimonials</a></li>
+          <li><a href="Generate.html">Workout Generator</a></li>
+          <li><a href="WeightLogger.html">Weight Tracker</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 CoreNest. Built with reps, rest and code.
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="Reviews.js"></script>
+</body>
+</html>
