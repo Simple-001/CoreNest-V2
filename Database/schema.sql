@@ -151,3 +151,29 @@ ON testimonials (user_id, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS testimonials_category_idx
 ON testimonials (category, created_at DESC);
+
+-- ==========================================
+-- Weight Logger Module
+-- ==========================================
+
+CREATE TABLE IF NOT EXISTS weight_logs (
+    id SERIAL PRIMARY KEY,
+
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+
+    weight_kg NUMERIC(5,2) NOT NULL
+        CHECK (weight_kg BETWEEN 25 AND 350),
+
+    log_date DATE NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT unique_user_weight_date
+        UNIQUE (user_id, log_date)
+);
+
+CREATE INDEX IF NOT EXISTS weight_logs_user_date_idx
+ON weight_logs (user_id, log_date DESC);

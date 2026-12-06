@@ -16,7 +16,6 @@ const workoutResult =
 const generateWorkoutBtn =
     document.getElementById('generateWorkout');
 
-const logoutBtn = document.getElementById('logoutBtn');
 
 let currentRecommendation = null;
 let authenticated = false;
@@ -235,7 +234,6 @@ form.addEventListener('submit', async event => {
     }
 
     submitBtn.disabled = true;
-    logoutBtn.disabled = true;
     submitBtn.textContent = 'Generating...';
 
     showMessage('');
@@ -273,7 +271,6 @@ form.addEventListener('submit', async event => {
 
     } finally {
         submitBtn.disabled = !authenticated;
-        logoutBtn.disabled = false;
         submitBtn.textContent = 'Generate Recommendation';
     }
 });
@@ -361,37 +358,6 @@ generateWorkoutBtn.addEventListener('click', () => {
 // ======================================
 // Logout
 // ======================================
-
-logoutBtn.addEventListener('click', async () => {
-    logoutBtn.disabled = true;
-    submitBtn.disabled = true;
-
-    try {
-        await apiRequest('/api/logout', {
-            method: 'POST',
-            body: JSON.stringify({})
-        });
-
-        authenticated = false;
-        currentRecommendation = null;
-
-        form.reset();
-
-        recommendationContainer.hidden = true;
-        workoutResult.hidden = true;
-
-        window.location.href = '/';
-
-    } catch (error) {
-        showMessage(
-            'Logout failed. Please try again.',
-            'error'
-        );
-
-        logoutBtn.disabled = false;
-        submitBtn.disabled = !authenticated;
-    }
-});
 
 // Clear private UI when restored from browser history
 window.addEventListener('pageshow', event => {

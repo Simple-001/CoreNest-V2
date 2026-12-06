@@ -1,0 +1,79 @@
+
+/* CoreNest Shared Custom Cursor */
+
+.cn-cursor {
+    height: 20px;
+    width: 20px;
+    background-color: #ff3c00;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10001;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+        scale 0.2s ease,
+        background-color 0.2s ease,
+        border 0.2s ease;
+}
+
+.cn-cursor-glow {
+    height: 300px;
+    width: 300px;
+    background-color: #c3661fa2;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    filter: blur(50px);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+}
+
+.cn-cursor-visible {
+    opacity: 1;
+}
+
+.cn-cursor-hover {
+    scale: 2;
+    border: 1px solid #fff;
+    background-color: transparent;
+}
+
+/* Hide old cursor elements */
+.cursor,
+.cursor2 {
+    display: none !important;
+}
+
+/* Enable custom cursor on desktop */
+@media (hover: hover) and (pointer: fine) {
+    body.cn-custom-cursor,
+    body.cn-custom-cursor * {
+        cursor: none !important;
+    }
+}
+
+/* Preserve normal behaviour on touchscreen devices */
+@media (hover: none), (pointer: coarse) {
+    .cn-cursor,
+    .cn-cursor-glow {
+        display: none !important;
+    }
+
+    body {
+        cursor: auto !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cn-cursor {
+        transition: none;
+    }
+
+    .cn-cursor-glow {
+        display: none;
+    }
+}

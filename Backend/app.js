@@ -5,6 +5,7 @@ const bcrypt = require('bcryptjs');
 const path = require('path');
 const { createWorkoutRoutes } = require('./workoutRoutes');
 const { createWorkoutLoggerRoutes } = require('./workoutLoggerRoutes');
+const { createWeightRoutes } = require('./weightRoutes');
 const { createTestimonialRoutes } = require('./testimonialRoutes');
 function createApp({pool, secret, secure = false}) {
   const app = express();
@@ -43,8 +44,9 @@ function createApp({pool, secret, secure = false}) {
     res.clearCookie('corenest.sid',{httpOnly:true,sameSite:'lax',secure});res.json({message:'Logged out'});
   }));
   app.use('/api/workouts', createWorkoutRoutes(pool));
-  app.use('/api/workout-logs', createWorkoutLoggerRoutes(pool));
-  app.use('/api/testimonials', createTestimonialRoutes(pool));
+app.use('/api/workout-logs', createWorkoutLoggerRoutes(pool));
+app.use('/api/testimonials', createTestimonialRoutes(pool));
+app.use('/api/weights', createWeightRoutes(pool));
   app.get('/WorkoutLoggerr.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../Frontend/WorkoutLogger.html'));
   });

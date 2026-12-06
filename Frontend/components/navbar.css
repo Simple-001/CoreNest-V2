@@ -1,0 +1,137 @@
+
+/* =====================================
+   CoreNest Universal Navigation
+   ===================================== */
+
+nav.cn-navbar {
+    box-sizing: border-box;
+    width: 100%;
+    height: 80px;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    overflow: visible;
+}
+
+.cn-navbar .nav-left {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.cn-navbar .logo {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff3c00;
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cn-navbar .nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(15px, 2.5vw, 50px);
+    margin-top: 15px;
+}
+
+.cn-navbar .nav-right > a.navRight {
+    position: relative;
+    color: #f0f0f0;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0 0 10px;
+    margin: 0;
+    background: transparent;
+    border: none;
+    transition: color 0.3s ease;
+}
+
+.cn-navbar .nav-right > a.navRight:hover,
+.cn-navbar .nav-right > a.navRight.active {
+    color: #ff3c00;
+}
+
+/* Shared profile icon */
+
+.cn-navbar .cn-profile-toggle {
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+
+.cn-navbar .cn-profile-toggle img {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #ff3c00;
+    border-radius: 50%;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.cn-navbar .cn-profile-panel {
+    text-align: center;
+}
+
+.cn-navbar .cn-account-actions a {
+    margin: 0;
+    padding: 11px;
+}
+
+/* Mobile navigation */
+
+.cn-navbar .cn-mobile-toggle {
+    display: none;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+}
+
+@media (max-width: 1100px) {
+
+    nav.cn-navbar {
+        padding: 1rem 1.5rem;
+    }
+
+    .cn-navbar .cn-mobile-toggle {
+        display: block;
+    }
+
+    .cn-navbar .nav-right {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 25px;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        background: rgba(0, 0, 0, 0.97);
+    }
+
+    .cn-navbar .nav-right.cn-menu-open {
+        display: flex;
+    }
+
+    .cn-navbar .cn-profile-panel {
+        right: 50%;
+        transform: translateX(50%);
+    }
+}
