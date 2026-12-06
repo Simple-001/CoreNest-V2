@@ -5,12 +5,13 @@ const bcrypt = require('bcryptjs');
 const path = require('path');
 const { createWorkoutRoutes } = require('./workoutRoutes');
 const { createWorkoutLoggerRoutes } = require('./workoutLoggerRoutes');
+const { createTestimonialRoutes } = require('./testimonialRoutes');
 function createApp({pool, secret, secure = false}) {
   const app = express();
   if (!secret || secret.length < 32) throw new Error('SESSION_SECRET must be at least 32 characters');
   app.use(express.json({limit:'16kb'}));
   app.use(session({store:new PgStore({pool, pruneSessionInterval:false}), secret, resave:false, saveUninitialized:false, name:'corenest.sid', cookie:{httpOnly:true,sameSite:'lax',secure,maxAge:86400000}}));
-  app.use('/api', (req,res,next) => {res.set('Cache-Control','no-store'); if (req.method === 'POST' && !req.is('application/json')) return res.status(415).json({message:'JSON required'}); next();});
+  app.use('/api', (req,res,next) => {res.set('Cache-Control','no-store'); if ((req.method === 'POST' || req.method === 'PUT') && !req.is('application/json')) return res.status(415).json({message:'JSON required'}); next();});
   const route = fn => (req,res,next) => Promise.resolve(fn(req,res)).catch(next);
   const validEmail = e => typeof e === 'string' && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
   app.post('/api/register', route(async (req,res) => {
@@ -43,6 +44,7 @@ function createApp({pool, secret, secure = false}) {
   }));
   app.use('/api/workouts', createWorkoutRoutes(pool));
   app.use('/api/workout-logs', createWorkoutLoggerRoutes(pool));
+  app.use('/api/testimonials', createTestimonialRoutes(pool));
   app.get('/WorkoutLoggerr.html', (req, res) => {
     res.sendFile(path.join(__dirname, '../Frontend/WorkoutLogger.html'));
   });
