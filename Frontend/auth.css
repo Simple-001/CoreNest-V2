@@ -1,0 +1,115 @@
+
+.cn-profile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cn-profile-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.cn-profile-toggle img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+
+.cn-profile-toggle:hover img {
+    transform: scale(1.1);
+}
+
+.cn-profile-panel {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 270px;
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+    background: #171717;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+    z-index: 99999;
+}
+
+.cn-profile-panel[hidden] {
+    display: none !important;
+}
+
+.cn-account-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #333;
+}
+
+.cn-account-info img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+#cn-account-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+}
+
+#cn-account-email {
+    font-size: 13px;
+    color: #aaa;
+    overflow-wrap: anywhere;
+}
+
+#cn-account-status {
+    font-size: 12px;
+    color: #a3e635;
+}
+
+.cn-account-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 15px;
+}
+
+.cn-account-actions a,
+.cn-account-actions button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: #292929;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cn-account-actions a:hover,
+.cn-account-actions button:hover {
+    background: #404040;
+}
+
+#cn-logout {
+    color: #ff6464;
+}
+
+#cn-logout:hover {
+    background: #421b1b;
+}

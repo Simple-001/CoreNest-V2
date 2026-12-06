@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weight Logger | CoreNest</title>
+  <link rel="stylesheet" href="WeightLogger.css">
+
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <h1 class="logo">CoreNest</h1>
+      </div>
+
+      <input type = "checkbox" id = "click">
+      <label for = "click" class = "check">
+        <i class="fa-solid fa-bars"></i>
+      </label>
+
+      <div class="nav-right">
+        <a href="Reviews.html" class = "navRight">Testimonials</a>
+        <a href="Featuress.html" class = "navRight">Features</a>
+        <a href="WeightLogger.html" class = "navRight active">Progress Tracker</a>
+        <a href="WorkoutLoggerr.html" class = "navRight">Log Workouts</a>
+
+        <div class="profile-menu">
+          <img src="images/icons8-human-head-48.png" alt="Profile" class="profile-pic" id="profileToggle">
+          <div class="dropdown" id="profileDropdown">
+            <a href="profile.html" id = "my-profile" class = "navRight">My Profile</a>
+            
+            <a href="#" id="logout">Logout</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="cursor"></div>
+  <div class="cursor2"></div>
+
+  <a href="ChatBott.html" class="chatbot-button" title="Chat with us!">
+    🤖
+  </a>
+
+    <main>
+      <div class="video">
+        <video autoplay loop muted playsinline src="videos/Weight-logger.mp4"></video>
+      </div>
+
+      <div id ="main">
+        <div id ="page1">
+          <h1>Track Your Progress.</h1>
+          <h2>Log your weight consistently and monitor your fitness journey over time.</h2>
+        </div>
+
+        <div class="page2">
+          <h1>Top Reasons to Track Your Weight</h1>
+
+          <div class="card-container">
+            <div class="card" id="card1">
+
+              <div class="overlay">
+                <h2>Track the Wins</h2>
+                <p>Every drop (or gain) on the scale is proof that you're putting in the work. It’s your personal scoreboard!
+                </p>
+              </div>
+            </div>
+
+            <div class="card" id="card2">
+
+              <div class="overlay">
+                <h2>Stay Fired Up</h2>
+                <p>Watching the numbers shift is a huge motivation booster. Progress = power!
+                </p>
+              </div>
+            </div>
+
+            <div class="card" id="card3">
+
+              <div class="overlay">
+                <h2>Course Correct Like a Pro</h2>
+                <p>If the scale’s stuck, it’s a signal to tweak the plan—not a failure. Smart tracking = smarter results.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="page3" id="weightTracker">
+          <h3>Your Weight Progress</h3>
+          <div class="weight-dashboard">
+            <div class="weight-stats">
+              <div class="weight-stat"><span>Starting weight</span><strong id="startingWeight">—</strong></div>
+              <div class="weight-stat"><span>Current weight</span><strong id="currentWeight">—</strong></div>
+              <div class="weight-stat"><span>Total change</span><strong id="totalChange">—</strong></div>
+              <div class="weight-stat"><span>Lowest weight</span><strong id="lowestWeight">—</strong></div>
+              <div class="weight-stat"><span>Highest weight</span><strong id="highestWeight">—</strong></div>
+              <div class="weight-stat"><span>Average weight</span><strong id="averageWeight">—</strong></div>
+              <div class="weight-stat"><span>Percentage change</span><strong id="percentageChange">—</strong></div>
+              <div class="weight-stat"><span>Total entries</span><strong id="totalEntries">—</strong></div>
+            </div>
+            <form class="form" id="weightForm">
+              <div><label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" min="25" max="350" step="0.01" required placeholder="70.00"></div>
+              <div><label for="logDate">Date</label>
+                <input type="date" id="logDate" name="date" required></div>
+              <button type="submit" id="saveWeightButton">Save Weight</button>
+              <button type="button" id="cancelEdit" hidden>Cancel edit</button>
+            </form>
+            <p id="weightMessage" role="status" aria-live="polite"></p>
+            <div class="main-main">
+              <canvas id="weightChart" role="img" aria-label="Weight progress chart"></canvas>
+            </div>
+            <section class="weight-history" aria-labelledby="historyTitle">
+              <h4 id="historyTitle">Weight History</h4>
+              <p id="emptyHistory">No weight entries loaded.</p>
+              <div class="weight-table-wrap"><table>
+                <thead><tr><th scope="col">Date</th><th scope="col">Weight (kg)</th><th scope="col">Actions</th></tr></thead>
+                <tbody id="weightHistory"></tbody>
+              </table></div>
+            </section>
+          </div>
+        </section>
+
+        <div class="page4">
+          <div class="div"></div>
+          <h1>TRACK YOUR WORKOUTS TOO</h1>
+            <button class = "page4Before">
+              <a href="WorkoutLoggerr.html">Log Your Workouts</a>
+            </button>
+        </div>
+
+        <div class="page5">
+          <footer>
+            <div class="footer-container">
+              <div class="footer-brand">
+                  <h2>CoreNest</h2>
+                  <p>AI-powered workout plans to push your potential. Strength training, mobility, nutrition – all at one place.</p>
+              </div>
+          
+               <div class="footer-section">
+            <h3>Explore</h3>
+            <ul class = "unordered">
+              <li class = "footer-list"><a href="index.html">Home</a></li>
+              <li class = "footer-list"><a href="Generate.html">Workout Generator</a></li>
+              <li class = "footer-list"><a href="NutriitionCenter.html">Nutrition Tips</a></li>
+              <li class = "footer-list"><a href="WeightLogger.html">Weight Tracker</a></li>
+              <li class = "footer-list"><a href="WorkoutLoggerr.html">Workout Tracker</a></li>
+              <li class = "footer-list"><a href="ChatBott.html">Ask CoreNest</a></li>
+            </ul>
+          </div>
+        
+          <div class="footer-section">
+            <h3>Workouts</h3>
+            <ul>
+              <li class = "footer-list"><a href="Chestt.html">Chest</a></li>
+              <li class = "footer-list"><a href="Shoulders.html">Shoulder</a></li>
+              <li class = "footer-list"><a href="Backk.html">Back</a></li>
+              <li class = "footer-list"><a href="Armss.html">Arms</a></li>
+              <li class = "footer-list"><a href="Legs.html">Legs</a></li>
+              <li class = "footer-list"><a href="Abs.html">Abs</a></li>
+            </ul>
+          </div>
+          
+              <div class="footer-section footer-newsletter">
+                <h3>Join the Squad</h3>
+                <form>
+                  <input type="email" placeholder="Electronic Mail" required />
+                  <button type="submit">Subscribe</button>
+                </form>
+                <div class="footer-social" style="margin-top: 15px;">
+                  <a href="#"><i class="fab fa-instagram"></i></a>
+                  <a href="#"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#"><i class="fab fa-x-twitter"></i></a>
+                  <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+              </div>
+            </div>
+          
+            <div class="footer-bottom">
+              &copy; 2025 CoreNest. Built with reps, rest and code 💪
+            </div>
+          </footer>
+        </div>
+      </div>
+   </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js" integrity="sha512-f6bQMg6nkSRw/xfHw5BCbISe/dJjXrVGfz9BSDwhZtiErHwk7ifbmBEtF9vFW8UNIQPhV2uEFVyI/UHob9r7Cw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js" integrity="sha512-AcqPGqrrAEtEwe+ADO5R8RbdFi7tuU7b/A2cJJH0Im0D18NRk5p5s4B3E5PMuO81KFw0ClN7J5SHVUJz7KOb0A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="WeightLogger.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
