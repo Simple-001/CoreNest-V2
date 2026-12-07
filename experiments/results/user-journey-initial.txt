@@ -1,0 +1,68 @@
+
+> corenest-v2@1.0.0 test:e2e
+> playwright test userJourney.spec.js
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 [chromium] › tests\e2e\userJourney.spec.js:46:5 › CoreNest End-to-End User Journeys › E2E-01: Register and login successfully (11.5s)
+  ✓  2 [chromium] › tests\e2e\userJourney.spec.js:56:5 › CoreNest End-to-End User Journeys › E2E-02: Reject incorrect login credentials (576ms)
+  ✓  3 [chromium] › tests\e2e\userJourney.spec.js:76:5 › CoreNest End-to-End User Journeys › E2E-03: Reject mismatched registration passwords (588ms)
+  ✘  4 [chromium] › tests\e2e\userJourney.spec.js:93:5 › CoreNest End-to-End User Journeys › E2E-04: Generate personalized workout recommendation (14.2s)
+  ✓  5 [chromium] › tests\e2e\userJourney.spec.js:121:5 › CoreNest End-to-End User Journeys › E2E-05: Save body weight and verify persistence (6.6s)
+  ✓  6 [chromium] › tests\e2e\userJourney.spec.js:142:5 › CoreNest End-to-End User Journeys › E2E-06: Calculate weight progress (5.4s)
+  ✓  7 [chromium] › tests\e2e\userJourney.spec.js:168:5 › CoreNest End-to-End User Journeys › E2E-07: Log workout and calculate volume (4.5s)
+  ✓  8 [chromium] › tests\e2e\userJourney.spec.js:200:5 › CoreNest End-to-End User Journeys › E2E-08: Logout invalidates authenticated session (3.3s)
+
+
+  1) [chromium] › tests\e2e\userJourney.spec.js:93:5 › CoreNest End-to-End User Journeys › E2E-04: Generate personalized workout recommendation 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#bmiValue')
+    Expected substring: "22.9"
+    Received string:    "22.86"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('#bmiValue') with timeout 10000ms
+      - waiting for locator('#bmiValue')
+        23 × locator resolved to <h3 id="bmiValue">22.86</h3>
+           - unexpected value "22.86"
+
+
+      110 |         await expect(page.locator('#recommendationContainer')).toBeVisible();
+      111 |
+    > 112 |         await expect(page.locator('#bmiValue')).toContainText('22.9');
+          |                                                 ^
+      113 |
+      114 |         await expect(page.locator('#workoutResult')).toBeVisible();
+      115 |
+        at C:\Users\Kabir\Desktop\CoreNest-V2-Clean\tests\e2e\userJourney.spec.js:112:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\userJourney-CoreNest-End-t-0a1f4-ized-workout-recommendation-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\userJourney-CoreNest-End-t-0a1f4-ized-workout-recommendation-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\userJourney-CoreNest-End-t-0a1f4-ized-workout-recommendation-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\userJourney-CoreNest-End-t-0a1f4-ized-workout-recommendation-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\userJourney-CoreNest-End-t-0a1f4-ized-workout-recommendation-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\e2e\userJourney.spec.js:93:5 › CoreNest End-to-End User Journeys › E2E-04: Generate personalized workout recommendation 
+  7 passed (52.0s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,79 @@
+
+> corenest-v2@1.0.0 test:all
+> npm run test:coverage && npm run test:e2e
+
+
+> corenest-v2@1.0.0 test:coverage
+> npm test -- --coverage
+
+
+> corenest-v2@1.0.0 test
+> jest --runInBand --testPathIgnorePatterns=tests/e2e/ --coverage
+
+PASS tests/workout.integration.test.js (8.017 s)
+PASS tests/weight.integration.test.js
+PASS tests/auth.test.js
+PASS tests/workoutLogger.integration.test.js
+PASS tests/testimonials.integration.test.js
+PASS tests/testimonials.routes.test.js
+PASS tests/workout.unit.test.js
+PASS tests/weight.unit.test.js
+PASS tests/testimonials.unit.test.js
+PASS tests/workoutLogger.unit.test.js
+-------------------------|---------|----------|---------|---------|-------------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s             
+-------------------------|---------|----------|---------|---------|-------------------------------
+All files                |   95.19 |    90.98 |   98.79 |   97.09 |                               
+ app.js                  |      92 |    78.43 |   94.11 |     100 | 12,19,23-28,31-33,39-54       
+ testimonialRoutes.js    |   91.72 |    84.61 |     100 |   93.65 | 75-76,178,190,206,259,401-402 
+ testimonialService.js   |     100 |     94.5 |     100 |     100 | 178,198,223,231-235           
+ weightRoutes.js         |   93.87 |    84.21 |     100 |   97.82 | 157                           
+ weightService.js        |     100 |      100 |     100 |     100 |                               
+ workoutLoggerRoutes.js  |   92.15 |       85 |     100 |      92 | 74,117-120                    
+ workoutLoggerService.js |     100 |      100 |     100 |     100 |                               
+ workoutRoutes.js        |   96.42 |    83.33 |     100 |   96.29 | 36                            
+ workoutService.js       |     100 |      100 |     100 |     100 |                               
+-------------------------|---------|----------|---------|---------|-------------------------------
+
+Test Suites: 10 passed, 10 total
+Tests:       282 passed, 282 total
+Snapshots:   0 total
+Time:        29.947 s, estimated 31 s
+Ran all test suites.
+
+> corenest-v2@1.0.0 test:e2e
+> playwright test
+
+
+Running 23 tests using 1 worker
+
+  ✓   1 [chromium] › tests\e2e\smoke.spec.js:6:5 › CoreNest Frontend Smoke Testing › SM-01: Homepage loads successfully (8.0s)
+  ✓   2 [chromium] › tests\e2e\smoke.spec.js:16:5 › CoreNest Frontend Smoke Testing › SM-02: Login page loads (421ms)
+  ✓   3 [chromium] › tests\e2e\smoke.spec.js:26:5 › CoreNest Frontend Smoke Testing › SM-03: Registration page loads (432ms)
+  ✓   4 [chromium] › tests\e2e\smoke.spec.js:36:5 › CoreNest Frontend Smoke Testing › SM-04: Weight Logger page is served (84ms)
+  ✓   5 [chromium] › tests\e2e\smoke.spec.js:43:5 › CoreNest Frontend Smoke Testing › SM-05: Workout Logger page is served (32ms)
+  ✓   6 [chromium] › tests\e2e\smoke.spec.js:50:5 › CoreNest Frontend Smoke Testing › SM-06: Workout Generator page is served (37ms)
+  ✓   7 [chromium] › tests\e2e\smoke.spec.js:57:5 › CoreNest Frontend Smoke Testing › SM-07: Testimonials page is served (31ms)
+  ✓   8 [chromium] › tests\e2e\smoke.spec.js:63:5 › CoreNest Frontend Smoke Testing › SM-08: Legacy Workout Logger URL works (32ms)
+  ✓   9 [chromium] › tests\e2e\smoke.spec.js:70:5 › CoreNest Frontend Smoke Testing › SM-09: Unknown page returns 404 (33ms)
+  ✓  10 [chromium] › tests\e2e\smoke.spec.js:76:5 › CoreNest Frontend Smoke Testing › SM-10: Anonymous profile access is rejected (31ms)
+  ✓  11 [chromium] › tests\e2e\smoke.spec.js:82:5 › CoreNest Frontend Smoke Testing › SM-11: Anonymous weight access is rejected (28ms)
+  ✓  12 [chromium] › tests\e2e\smoke.spec.js:88:5 › CoreNest Frontend Smoke Testing › SM-12: Anonymous workout access is rejected (41ms)
+  ✓  13 [chromium] › tests\e2e\smoke.spec.js:94:5 › CoreNest Frontend Smoke Testing › SM-13: Homepage JavaScript has no uncaught errors (6.6s)
+  ✓  14 [chromium] › tests\e2e\smoke.spec.js:108:5 › CoreNest Frontend Smoke Testing › SM-14: GSAP initializes on homepage (8.0s)
+  ✓  15 [chromium] › tests\e2e\smoke.spec.js:118:5 › CoreNest Frontend Smoke Testing › SM-15: Homepage Generate Plan navigation (8.3s)
+  ✓  16 [chromium] › tests\e2e\userJourney.spec.js:46:5 › CoreNest End-to-End User Journeys › E2E-01: Register and login successfully (11.0s)
+  ✓  17 [chromium] › tests\e2e\userJourney.spec.js:56:5 › CoreNest End-to-End User Journeys › E2E-02: Reject incorrect login credentials (558ms)
+  ✓  18 [chromium] › tests\e2e\userJourney.spec.js:76:5 › CoreNest End-to-End User Journeys › E2E-03: Reject mismatched registration passwords (632ms)
+  ✓  19 [chromium] › tests\e2e\userJourney.spec.js:93:5 › CoreNest End-to-End User Journeys › E2E-04: Generate personalized workout recommendation (3.3s)
+  ✓  20 [chromium] › tests\e2e\userJourney.spec.js:121:5 › CoreNest End-to-End User Journeys › E2E-05: Save body weight and verify persistence (5.7s)
+  ✓  21 [chromium] › tests\e2e\userJourney.spec.js:142:5 › CoreNest End-to-End User Journeys › E2E-06: Calculate weight progress (5.5s)
+  ✓  22 [chromium] › tests\e2e\userJourney.spec.js:168:5 › CoreNest End-to-End User Journeys › E2E-07: Log workout and calculate volume (4.3s)
+  ✓  23 [chromium] › tests\e2e\userJourney.spec.js:200:5 › CoreNest End-to-End User Journeys › E2E-08: Logout invalidates authenticated session (3.3s)
+
+  23 passed (1.2m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
