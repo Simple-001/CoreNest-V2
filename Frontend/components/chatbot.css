@@ -1,0 +1,45 @@
+/* =====================================
+   CoreNest Global Tobi AI Chatbot Styles
+   ===================================== */
+
+/* Ensure JotForm AI Agent container stays consistently positioned
+   in the bottom-right across all pages (including flex auth pages) */
+[id^="JotformAgent-"],
+.jf-agent-widget,
+.jf-agent-container {
+    position: fixed !important;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10000 !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+    cursor: auto !important;
+}
+
+/* Restore normal pointer cursor over Tobi widget even when custom cursor is active */
+body.cn-custom-cursor [id^="JotformAgent-"],
+body.cn-custom-cursor [id^="JotformAgent-"] *,
+body.cn-custom-cursor .jf-agent-widget,
+body.cn-custom-cursor .jf-agent-widget * {
+    cursor: pointer !important;
+}
+
+/* Ensure embedded chat iframe stays responsive within mobile & desktop viewports */
+[id^="JotformAgent-"] iframe {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 32px);
+}
+
+@media (max-width: 600px) {
+    [id^="JotformAgent-"],
+    .jf-agent-widget,
+    .jf-agent-container {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    [id^="JotformAgent-"] iframe {
+        max-width: calc(100vw - 16px);
+        max-height: calc(100dvh - 24px);
+    }
+}
