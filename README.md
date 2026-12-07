@@ -187,3 +187,37 @@ Run Workout Logger integration tests (requires `TEST_DATABASE_URL` pointing to `
 ```bash
 npm test -- tests/workoutLogger.integration.test.js
 ```
+
+---
+
+## Tobi AI Assistant
+
+Tobi is CoreNest's AI fitness assistant, powered by a JotForm AI Agent. It is available as a floating chat widget in the bottom-right corner of every page: Home, Login, Register, Workout Generator, Testimonials, Weight Logger and Workout Logger.
+
+### Features
+
+- Loaded once per page through a shared component, with guards against duplicate widget instances.
+- Per-user conversation isolation: each logged-in user (resolved through `/api/me`) and guests keep separate chat histories in the browser, and a user's conversation is set aside on logout so the next person can't see it.
+- No personal user data (name or email) is sent to the third-party widget; only an internal owner key is used locally.
+- The home page "Chatbot" card and the "Ask CoreNest" footer links open Tobi directly (any element with the `data-open-tobi` attribute). If the widget hasn't loaded yet, Tobi's standalone page opens in a new tab.
+- Consistent positioning and responsive sizing on desktop and mobile, and a normal cursor over the widget even when the custom cursor is active.
+
+### Key Files
+
+- `Frontend/components/chatbot.js`: loads the widget, handles conversation isolation and `data-open-tobi` links
+- `Frontend/components/chatbot.css`: widget positioning and responsive styles
+
+### Adding Tobi to a New Page
+
+Include the shared stylesheet and script:
+
+```html
+<link rel="stylesheet" href="/components/chatbot.css">
+<script src="/components/chatbot.js" defer></script>
+```
+
+To make any link or button open Tobi, add the `data-open-tobi` attribute:
+
+```html
+<a href="#" data-open-tobi>Ask CoreNest</a>
+```
