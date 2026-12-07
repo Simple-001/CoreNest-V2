@@ -1,0 +1,38 @@
+
+> corenest-v2@1.0.0 test:coverage
+> npm test -- --coverage
+
+
+> corenest-v2@1.0.0 test
+> jest --runInBand --testPathIgnorePatterns=tests/e2e/ --coverage
+
+PASS tests/workout.integration.test.js (8.133 s)
+PASS tests/weight.integration.test.js (5.391 s)
+PASS tests/workoutLogger.integration.test.js
+PASS tests/auth.test.js
+PASS tests/testimonials.integration.test.js
+PASS tests/testimonials.routes.test.js
+PASS tests/weight.unit.test.js
+PASS tests/workout.unit.test.js
+PASS tests/workoutLogger.unit.test.js
+PASS tests/testimonials.unit.test.js
+-------------------------|---------|----------|---------|---------|-------------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s             
+-------------------------|---------|----------|---------|---------|-------------------------------
+All files                |   95.19 |    90.98 |   98.79 |   97.09 |                               
+ app.js                  |      92 |    78.43 |   94.11 |     100 | 12,19,23-28,31-33,39-54       
+ testimonialRoutes.js    |   91.72 |    84.61 |     100 |   93.65 | 75-76,178,190,206,259,401-402 
+ testimonialService.js   |     100 |     94.5 |     100 |     100 | 178,198,223,231-235           
+ weightRoutes.js         |   93.87 |    84.21 |     100 |   97.82 | 157                           
+ weightService.js        |     100 |      100 |     100 |     100 |                               
+ workoutLoggerRoutes.js  |   92.15 |       85 |     100 |      92 | 74,117-120                    
+ workoutLoggerService.js |     100 |      100 |     100 |     100 |                               
+ workoutRoutes.js        |   96.42 |    83.33 |     100 |   96.29 | 36                            
+ workoutService.js       |     100 |      100 |     100 |     100 |                               
+-------------------------|---------|----------|---------|---------|-------------------------------
+
+Test Suites: 10 passed, 10 total
+Tests:       282 passed, 282 total
+Snapshots:   0 total
+Time:        31.688 s
+Ran all test suites.
