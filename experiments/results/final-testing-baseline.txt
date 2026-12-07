@@ -1,0 +1,32 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand --coverage
+
+PASS tests/workout.integration.test.js
+PASS tests/auth.test.js
+PASS tests/workoutLogger.integration.test.js
+PASS tests/testimonials.integration.test.js
+PASS tests/testimonials.routes.test.js
+PASS tests/workout.unit.test.js
+PASS tests/testimonials.unit.test.js
+PASS tests/workoutLogger.unit.test.js
+-------------------------|---------|----------|---------|---------|--------------------------------------
+File                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                    
+-------------------------|---------|----------|---------|---------|--------------------------------------
+All files                |   83.84 |    80.81 |   80.72 |   85.06 |                                      
+ app.js                  |      92 |    78.43 |   94.11 |     100 | 12,19,23-28,31-33,39-54              
+ testimonialRoutes.js    |   91.72 |    84.61 |     100 |   93.65 | 75-76,178,190,206,259,401-402        
+ testimonialService.js   |     100 |     94.5 |     100 |     100 | 178,198,223,231-235                  
+ weightRoutes.js         |   24.48 |        0 |      20 |   23.91 | 13,17-28,39-67,75-95,102-157,163-183 
+ weightService.js        |   10.71 |        0 |       0 |   11.11 | 7-93                                 
+ workoutLoggerRoutes.js  |   92.15 |       85 |     100 |      92 | 74,117-120                           
+ workoutLoggerService.js |     100 |      100 |     100 |     100 |                                      
+ workoutRoutes.js        |   96.42 |    83.33 |     100 |   96.29 | 36                                   
+ workoutService.js       |     100 |      100 |     100 |     100 |                                      
+-------------------------|---------|----------|---------|---------|--------------------------------------
+
+Test Suites: 8 passed, 8 total
+Tests:       184 passed, 184 total
+Snapshots:   0 total
+Time:        10.141 s, estimated 12 s
+Ran all test suites.

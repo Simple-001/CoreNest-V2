@@ -1,0 +1,49 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand --testPathIgnorePatterns=tests/e2e/ --runTestsByPath tests/weight.integration.test.js
+
+PASS tests/weight.integration.test.js
+  Weight Logger Authentication
+    √ WLI-01: Reject anonymous GET (12 ms)
+    √ WLI-02: Reject anonymous POST (5 ms)
+    √ WLI-03: Reject anonymous PUT (5 ms)
+    √ WLI-04: Reject anonymous DELETE (4 ms)
+  Weight Logger CRUD
+    √ WLI-05: Save valid weight entry (9 ms)
+    √ WLI-06: Retrieve saved weight (15 ms)
+    √ WLI-07: Return empty weight history (10 ms)
+    √ WLI-08: Update same-day weight without duplication (18 ms)
+    √ WLI-09: Edit existing weight entry (11 ms)
+    √ WLI-10: Delete existing weight entry (15 ms)
+    √ WLI-11: Persist weight in PostgreSQL (6 ms)
+    √ WLI-12: Reject duplicate date during edit (84 ms)
+  Weight Logger Input Validation
+    √ WLI-13: Reject invalid weight -10 (14 ms)
+    √ WLI-14: Reject invalid weight 0 (6 ms)
+    √ WLI-15: Reject invalid weight 24 (7 ms)
+    √ WLI-16: Reject invalid weight 351 (6 ms)
+    √ WLI-17: Reject invalid weight "invalid" (6 ms)
+    √ WLI-18: Accept minimum valid weight (9 ms)
+    √ WLI-19: Accept maximum valid weight (5 ms)
+    √ WLI-20: Reject invalid date (6 ms)
+    √ WLI-21: Reject invalid update ID (5 ms)
+    √ WLI-22: Reject invalid delete ID (5 ms)
+    √ WLI-23: Reject invalid weight during edit (11 ms)
+  Weight Logger Statistics
+    √ WLI-24: Calculate complete progress statistics (34 ms)
+    √ WLI-25: Return entries in chronological order (16 ms)
+  Weight Logger User Isolation
+    √ WLI-26: User B cannot view User A entries (11 ms)
+    √ WLI-27: User B cannot modify User A entry (13 ms)
+    √ WLI-28: User B cannot delete User A entry (10 ms)
+    √ WLI-29: Different users can log on the same date (21 ms)
+  Weight Logger Database Constraints
+    √ WLI-30: Database rejects weight below minimum (6 ms)
+    √ WLI-31: Database rejects weight above maximum (41 ms)
+    √ WLI-32: Database rejects duplicate daily entries (52 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       32 passed, 32 total
+Snapshots:   0 total
+Time:        2.903 s, estimated 3 s
+Ran all test suites within paths "tests/weight.integration.test.js".

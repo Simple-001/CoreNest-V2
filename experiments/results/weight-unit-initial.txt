@@ -1,0 +1,81 @@
+
+> corenest-v2@1.0.0 test
+> jest --runInBand --testPathIgnorePatterns=tests/e2e/ --runTestsByPath tests/weight.unit.test.js
+
+PASS tests/weight.unit.test.js
+  Weight Validation
+    √ WU-01: Accept valid weight 25 (2 ms)
+    √ WU-02: Accept valid weight 350 (1 ms)
+    √ WU-03: Accept valid weight 70
+    √ WU-04: Accept valid weight 70.25
+    √ WU-05: Accept valid weight 70.126
+    √ WU-06: Reject invalid weight 0 (15 ms)
+    √ WU-07: Reject invalid weight -10
+    √ WU-08: Reject invalid weight 24.99
+    √ WU-09: Reject invalid weight 350.01 (1 ms)
+    √ WU-10: Reject invalid weight "70" (1 ms)
+    √ WU-11: Reject invalid weight "invalid"
+    √ WU-12: Reject invalid weight null (1 ms)
+    √ WU-13: Reject invalid weight undefined
+    √ WU-14: Reject invalid weight NaN (1 ms)
+    √ WU-15: Reject invalid weight Infinity
+    √ WU-16: Reject invalid weight -Infinity
+    √ WU-17: Reject invalid weight true
+    √ WU-18: Reject invalid weight {}
+    √ WU-19: Reject invalid weight []
+  Date Validation
+    √ WU-20: Accept valid date "2026-12-07" (1 ms)
+    √ WU-21: Accept valid date "2024-02-29" (1 ms)
+    √ WU-22: Accept valid date "2026-01-01"
+    √ WU-23: Accept valid date "2026-12-31"
+    √ WU-24: Accept valid date "2000-02-29"
+    √ WU-25: Reject invalid date "2025-02-29" (1 ms)
+    √ WU-26: Reject invalid date "2026-02-30"
+    √ WU-27: Reject invalid date "2026-04-31"
+    √ WU-28: Reject invalid date "2026-13-01"
+    √ WU-29: Reject invalid date "2026-00-01" (1 ms)
+    √ WU-30: Reject invalid date "2026-12-00"
+    √ WU-31: Reject invalid date "07-12-2026"
+    √ WU-32: Reject invalid date "2026/12/07"
+    √ WU-33: Reject invalid date "2026-1-1"
+    √ WU-34: Reject invalid date ""
+    √ WU-35: Reject invalid date null
+    √ WU-36: Reject invalid date undefined
+    √ WU-37: Reject invalid date 20261207
+    √ WU-38: Reject invalid date "0000-01-01" (1 ms)
+    √ WU-39: Reject invalid date "1900-02-29"
+  Complete Weight Entry Validation
+    √ WU-40: Accept valid submission (1 ms)
+    √ WU-41: Round weight to two decimal places
+    √ WU-42: Reject invalid submission
+    √ WU-43: Reject invalid submission (1 ms)
+    √ WU-44: Reject invalid submission
+    √ WU-45: Reject invalid submission
+    √ WU-46: Reject invalid submission (1 ms)
+    √ WU-47: Reject invalid submission
+    √ WU-48: Reject invalid submission
+    √ WU-49: Ignore unexpected properties
+  Weight Progress Calculations
+    √ WU-50: Return empty statistics (1 ms)
+    √ WU-51: Calculate single-entry statistics
+    √ WU-52: Calculate weight loss (10 ms)
+    √ WU-53: Calculate weight gain
+    √ WU-54: Calculate unchanged weight (1 ms)
+    √ WU-55: Sort entries chronologically
+    √ WU-56: Calculate lowest and highest weight
+    √ WU-57: Calculate average weight
+    √ WU-58: Round average correctly
+    √ WU-59: Round percentage change correctly (1 ms)
+    √ WU-60: Count total entries (2 ms)
+    √ WU-61: Do not mutate original array
+    √ WU-62: Reject non-array input (1 ms)
+    √ WU-63: Reject non-array input
+    √ WU-64: Reject non-array input (1 ms)
+    √ WU-65: Reject non-array input
+    √ WU-66: Reject invalid weight inside history
+
+Test Suites: 1 passed, 1 total
+Tests:       66 passed, 66 total
+Snapshots:   0 total
+Time:        0.741 s
+Ran all test suites within paths "tests/weight.unit.test.js".

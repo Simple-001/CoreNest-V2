@@ -1,3 +1,8 @@
 node_modules/
 .env
 coverage/
+
+# Playwright reports
+playwright-report/
+test-results/
+playwright/.cache/

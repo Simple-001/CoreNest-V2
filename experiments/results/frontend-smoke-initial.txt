@@ -1,0 +1,29 @@
+
+> corenest-v2@1.0.0 test:e2e
+> playwright test
+
+
+Running 15 tests using 1 worker
+
+  ✓   1 [chromium] › tests\e2e\smoke.spec.js:6:5 › CoreNest Frontend Smoke Testing › SM-01: Homepage loads successfully (6.7s)
+  ✓   2 [chromium] › tests\e2e\smoke.spec.js:16:5 › CoreNest Frontend Smoke Testing › SM-02: Login page loads (212ms)
+  ✓   3 [chromium] › tests\e2e\smoke.spec.js:26:5 › CoreNest Frontend Smoke Testing › SM-03: Registration page loads (202ms)
+  ✓   4 [chromium] › tests\e2e\smoke.spec.js:36:5 › CoreNest Frontend Smoke Testing › SM-04: Weight Logger page is served (37ms)
+  ✓   5 [chromium] › tests\e2e\smoke.spec.js:43:5 › CoreNest Frontend Smoke Testing › SM-05: Workout Logger page is served (18ms)
+  ✓   6 [chromium] › tests\e2e\smoke.spec.js:50:5 › CoreNest Frontend Smoke Testing › SM-06: Workout Generator page is served (17ms)
+  ✓   7 [chromium] › tests\e2e\smoke.spec.js:57:5 › CoreNest Frontend Smoke Testing › SM-07: Testimonials page is served (16ms)
+  ✓   8 [chromium] › tests\e2e\smoke.spec.js:63:5 › CoreNest Frontend Smoke Testing › SM-08: Legacy Workout Logger URL works (19ms)
+  ✓   9 [chromium] › tests\e2e\smoke.spec.js:70:5 › CoreNest Frontend Smoke Testing › SM-09: Unknown page returns 404 (16ms)
+  ✓  10 [chromium] › tests\e2e\smoke.spec.js:76:5 › CoreNest Frontend Smoke Testing › SM-10: Anonymous profile access is rejected (13ms)
+  ✓  11 [chromium] › tests\e2e\smoke.spec.js:82:5 › CoreNest Frontend Smoke Testing › SM-11: Anonymous weight access is rejected (16ms)
+  ✓  12 [chromium] › tests\e2e\smoke.spec.js:88:5 › CoreNest Frontend Smoke Testing › SM-12: Anonymous workout access is rejected (11ms)
+  ✓  13 [chromium] › tests\e2e\smoke.spec.js:94:5 › CoreNest Frontend Smoke Testing › SM-13: Homepage JavaScript has no uncaught errors (3.4s)
+  ✓  14 [chromium] › tests\e2e\smoke.spec.js:108:5 › CoreNest Frontend Smoke Testing › SM-14: GSAP initializes on homepage (3.4s)
+  ✓  15 [chromium] › tests\e2e\smoke.spec.js:118:5 › CoreNest Frontend Smoke Testing › SM-15: Homepage Generate Plan navigation (6.1s)
+
+  15 passed (22.4s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
